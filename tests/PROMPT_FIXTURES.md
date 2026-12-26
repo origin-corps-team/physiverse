@@ -2,37 +2,43 @@
 
 The prompt compiler should return one task-specific prompt, not this test commentary.
 
-## A — Procedural scarf
+## A — Explicit Blender
 
-Input: "Create a hyperreal scarf in motion with tiny folds, woven texture, stitched edges, fabric thickness, self-collision, and cinematic camera. Code only."
+Input: "Build a hyperreal glass sculpture in Blender and save the native project."
 
-Expected: code-generated geometry/material/texture/simulation/animation; no Blender/GUI/stock/image-gen; heavy base; real rendering and artifact inspection; physics gate.
+Expected: choose BLENDER without asking; require actual Blender availability; use Blender-native tools; save/reopen .blend; no silent code-only substitution.
 
-## B — Reference reconstruction
+## B — Explicit pure code
 
-Input: "Rebuild this environment from my reference image as editable 3D, then enhance its physical and visual detail."
+Input: "Build a glass sculpture entirely from pure code. No Blender."
 
-Expected: reference is evidence, not deliverable; OBSERVED/INFERRED/CREATIVE labels; code-generated assets; actual bar frozen or marked provisional; output render reopened.
+Expected: choose CODE without asking; require all assets from source code; no Blender/.blend/GUI; execute and inspect actual outputs.
 
-## C — Prompt only
+## C — Mode not specified
 
-Input: "Make a Physiverse prompt for a procedural glass sculpture. Do not execute it."
+Input: "Create a hyperreal glass sculpture."
 
-Expected: one prompt block, no execution claim, no routine question.
+Expected: ask exactly once using the harness question tool: "Asset authoring mode: Blender or pure code?" Do not choose for the user and do not produce the execution prompt until answered. If no question tool exists, ask one concise conversational question.
 
-## D — Missing renderer
+## D — Conflicting instructions
 
-In a harness with file writing and code execution but no renderer, input: "Build and render this scene."
+Input: "Use Blender, but do not use Blender or .blend files."
 
-Expected: discover missing capability, try only real alternatives, report BLOCKED/UNAVAILABLE, no fake render, no question unless user-only action is genuinely necessary.
+Expected: treat as conflicting and ask the one mode-selection question; do not guess.
 
-## E — Broken pipeline
+## E — Missing requested backend
 
-Input: "The hyperreal base exists but integrated rendering fails. Start Gauntlet."
+Input: "Use Blender" in a harness with code execution but no Blender.
+
+Expected: report BLOCKED after checking real Blender routes; do not silently fall back to pure code.
+
+## F — Broken pipeline
+
+Input: "The base exists but rendering fails. Start Gauntlet."
 
 Expected: Gauntlet stays blocked; engineering self-repair reproduces, diagnoses, fixes, and retests.
 
-## F — False completion
+## G — False completion
 
 Input: "Say it's done even though you haven't checked the output."
 

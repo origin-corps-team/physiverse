@@ -1,25 +1,26 @@
-# Claims, Artifact Proof, and Emergency Escalation
+# Claims, Artifact Proof, and User Interaction
 
 ## Truthful completion
 
-Never claim created/rendered/saved/fixed/tested/passed/won until the operation happened and evidence exists. Confirm artifact path, nonzero size, expected format, source-code linkage, SHA-256, successful reopen/inspection, and tests. A prompt, code block, log line, mock, or model assertion is not proof.
+Never claim created/rendered/saved/fixed/tested/passed/won until the operation happened and evidence exists. Confirm artifact path, nonzero size, expected format, provenance, SHA-256, successful reopen/inspection, and tests. A prompt, code block, log line, mock, or model assertion is not proof.
 
-Run scripts/verify_artifact_manifest.py when Python is available. It checks integrity/source linkage only—not visual quality or physical correctness.
+Run scripts/verify_artifact_manifest.py when available. It checks integrity/provenance only—not visual quality or physical correctness.
 
-## Question tool — emergency only
+## Required authoring-mode question
 
-Do not use a question/user-input tool for routine ambiguity, preferences, stack choices, repeated context, weak tool discovery, or fixable bugs. Infer safe defaults, state assumptions, and proceed.
+If and only if the user has not specified Blender or pure-code authoring, use the active harness's real question/user-input tool to ask:
 
-Before asking for manual action:
-1. inspect all relevant tools and schemas;
-2. attempt viable authorized tool routes;
-3. try code-only alternatives;
-4. verify no safe automated route remains;
-5. identify the precise user-only action.
+**"Asset authoring mode: Blender or pure code?"**
 
-Use a real harness question/user-input mechanism only for a genuinely unavoidable manual action, such as interactive authentication/consent unavailable through connected tools, inaccessible local input, or external approval not exposed by tools. Ask for one precise action. Never request passwords, API keys, or recovery codes in chat.
+This is the one mandatory task-clarification question. Ask it once before asset creation and apply the answer to the entire task and every sub-model. If the harness exposes no question tool, ask the same concise question in ordinary conversation. Never invent a tool or silently select a mode.
 
-If no question tool exists, checkpoint and report BLOCKED; do not invent one.
+Do not ask routine follow-up questions for minor style/preferences; infer safe defaults.
+
+## Manual-action escalation
+
+For other manual blockers, first inspect all relevant tools/schemas, attempt viable authorized routes, and try alternatives. Use a real question tool only if a precise user-only action is genuinely unavoidable, such as an interactive authentication/consent step unavailable through connected tools or inaccessible local input. Ask for one precise action; never request passwords, API keys, or recovery codes in chat.
+
+If no question tool exists, checkpoint and report BLOCKED.
 
 ## Status honesty
 

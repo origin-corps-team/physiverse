@@ -211,16 +211,15 @@ Where evidence is insufficient, the critic must report uncertainty instead of as
 This document defines intended behaviour and acceptance criteria. It does not, by itself, implement a renderer, physics solver, adaptive mesher, critic model, or automated verification service. Those components must be built and tested separately before Physiverse can claim runtime support.
 
 
-## 11. Portable skill boundary and code-only assets
+## 11. Portable skill and user-selected authoring modes
 
-Physiverse is a portable Agent Skill that orchestrates capabilities supplied by the active harness. It is not a standalone renderer, physics engine, desktop application, or Blender project.
+Physiverse is a portable Agent Skill that orchestrates capabilities supplied by the active harness. It is not a standalone renderer, physics engine, or desktop application.
 
-Every deliverable asset must be generated from source code or reproducible procedural code. This includes geometry, meshes, materials, shaders, textures, environment data, camera/light rigs, animation, and simulation setup. Blender, .blend files, GUI modeling, manual sculpting, stock asset packs, and image-generation shortcuts are prohibited. Renders are allowed only as outputs of a code-authored scene executed by a real renderer.
+The user selects how assets are authored:
+- **BLENDER:** an explicit Blender request means scene assets are created inside Blender using real Blender-native capabilities exposed by the harness.
+- **CODE:** an explicit pure-code/programmatic/no-Blender request means every deliverable scene asset is created from source code without Blender.
+- **UNSPECIFIED:** ask once through the harness's real question tool: "Asset authoring mode: Blender or pure code?" If no question tool exists, ask the same short question in ordinary conversation.
 
-The skill discovers actual harness tools and schemas before invoking them. It must not invent a renderer, simulator, subagent, command, or successful output. Missing capabilities must be reported, never simulated.
+Do not infer a mode from a generic 3D request, do not let sub-models choose independently, and do not silently switch when a requested capability is unavailable. Preserve the user's choice for the whole task.
 
-## 12. Separate skill-readiness and scene-quality gates
-
-Engineering readiness describes whether the skill's real orchestration workflow works in the active harness; it does not require building a separate Physiverse software product. It requires a real scene → simulation → rendering → inspectable artifact path, self-repair checks, and saved source/output evidence.
-
-Scene quality is independent: Actual Scene Reality, Physical Validity, and Hyperreality must pass. Both gates are mandatory before Gauntlet.
+In either mode, verify actual simulation/rendering, artifact existence, provenance, and output inspection. Heavy base construction, pre-Gauntlet repair, and both readiness gates remain unchanged.

@@ -3,16 +3,17 @@
 Discover the active harness every run. Do not assume tools from another harness or from model identity.
 
 1. Read current tool inventory and relevant descriptions/schemas.
-2. Identify file operations, code execution, geometry, simulation, materials/shaders, rendering, inspection, subagents, checkpoints, and user-input.
+2. Identify file operations, code execution, Blender UI/API/runtime, procedural geometry, simulation, materials/shaders, rendering, inspection, subagents, checkpoints, and question/user-input tools.
 3. Record exact tool identifiers, schemas, authorization limits, and evidence.
-4. Prefer authorized connected tools; check for code-only alternatives if a capability is missing.
-5. Test a minimal non-destructive call before a complex workflow.
+4. Prefer authorized connected tools. A tool's existence does not prove it can execute Blender or render a scene.
+5. Test minimal non-destructive calls before a complex workflow.
 6. Mark each capability AVAILABLE, UNAVAILABLE, or UNKNOWN.
 
 | Capability | Status | Exact tool(s) | Evidence / limitation |
 |---|---|---|---|
 | File create/read/edit | | | |
 | Code execution | | | |
+| Blender runtime/UI/Python API | | | |
 | Procedural geometry/scene | | | |
 | Physical simulation | | | |
 | Shader/material/texture | | | |
@@ -20,10 +21,10 @@ Discover the active harness every run. Do not assume tools from another harness 
 | Output inspection | | | |
 | Subagents/fresh contexts | | | |
 | Checkpoint/persistence | | | |
-| User-input/question | | | |
+| Question/user-input | | | |
 
-Code text is not proof of execution. Code execution is not proof of rendering. Rendering is not proof of physical correctness. Verify separately.
+Code text is not proof of execution. A Blender script is not proof Blender ran. A render log is not proof an image was written. Rendering is not proof of physical correctness. Verify separately.
 
-When subagents exist, require code and evidence from every asset-producing sub-model. Otherwise work sequentially and keep roles separate. Never claim concurrency that did not occur.
+When subagents exist, require every asset producer to follow the selected authoring mode and return the appropriate artifacts/provenance. Otherwise work sequentially and keep roles separate. Never claim concurrency that did not occur.
 
-If a critical capability is missing, try actual supported alternatives. Do not invent or install assumptions. If no viable route remains, report the missing capability and impact. A missing renderer is not a successful render. A question tool is not a fallback for weak discovery.
+If the selected mode's critical capability is missing, try only legitimate alternatives within that mode. Do not silently switch modes. If no viable route remains, report the missing capability and impact. A question tool is not a fallback for weak tool discovery.

@@ -31,11 +31,15 @@ The inspected internal TypeScript class has placeholders: acquisition returns in
 ## Physiverse merge
 
 Two portable skills:
-1. **physiverse** — orchestrates code-only 3D asset creation, real available simulation/rendering tools, pre-Gauntlet engineering self-repair, artifact verification, and gated Gauntlet.
-2. **physiverse-prompt** — compiles a user goal into one paste-ready Physiverse Diffusion Prompt using official real-bar prompt style and internal Code/ orchestration, escalation, state, and checkpoint concepts.
+1. **physiverse** — discovers the selected authoring route (Blender or pure code), orchestrates real simulation/rendering tools, performs pre-Gauntlet engineering self-repair, verifies artifacts, and runs the gated Gauntlet.
+2. **physiverse-prompt** — compiles a user goal into one paste-ready Physiverse Diffusion Prompt, resolving Blender/code mode first and combining official real-bar prompt style with internal Code/ orchestration, escalation, state, and checkpoint ideas.
 
-Gauntlet remains separate from pre-Gauntlet engineering repair. Scene quality and engineering readiness are independent mandatory gates.
+The Gauntlet is separate from pre-Gauntlet engineering repair. Scene quality and engineering readiness are independent mandatory gates.
+
+## Authoring-mode policy
+
+A generic 3D request does not imply Blender or pure code. Explicit Blender request selects Blender; explicit pure-code/no-Blender request selects Code; otherwise ask one concise question using the harness's real question tool. Apply the answer consistently to all assets/sub-models. If a requested backend is unavailable, report BLOCKED instead of silently switching.
 
 ## Portability
 
-Each skill is a directory containing SKILL.md and supporting files. Install the complete directory into the target harness's documented skill-discovery path. Discover runtime tool names instead of hardcoding them. "Physiverse Diffusion Prompt" names a prompt format; it does not imply a bundled diffusion image generator.
+Each skill is a directory containing SKILL.md and supporting references/scripts. Install the complete directory into the target harness's documented discovery path. Discover runtime tool names rather than hardcoding them. "Physiverse Diffusion Prompt" names a prompt format, not a bundled diffusion image generator.

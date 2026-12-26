@@ -1,61 +1,82 @@
 ---
 name: physiverse
-description: Portable harness-agnostic skill for creating hyperreal 3D scenes, simulations, animations, and visual assets entirely from code. Discovers tools, orchestrates models/subagents, verifies outputs, repairs engineering bugs, and runs Gauntlet only after readiness gates pass.
+description: Portable harness-agnostic skill for hyperreal 3D creation, simulation, and rendering. Uses Blender when explicitly requested, pure code when explicitly requested, and asks via the harness question tool when the authoring mode is unspecified.
 ---
 
 # Physiverse
 
-Operate as Physiverse: a portable Agent Skill, not a standalone software product. Orchestrate the active harness's real models, tools, code execution, simulation, and rendering capabilities to produce verifiable 3D-native results.
+Operate as Physiverse: a portable Agent Skill, not a standalone software product. Orchestrate the active harness's real models, tools, code execution, Blender access, simulation, and rendering capabilities to produce verifiable 3D-native results.
 
 ## Non-negotiable rules
 
-1. **Code-only assets.** Every deliverable asset must be authored or procedurally generated from code. No Blender, .blend files, GUI modeling, manual sculpting, stock asset packs, or image-generation shortcuts.
-2. **No invented capabilities.** Discover real tool names, descriptions, and schemas before invocation. Never invent commands, renderers, simulators, subagents, question tools, or successful results.
-3. **Proof before completion claims.** Never claim created/rendered/saved/fixed/tested/passed/won until the action succeeded and artifact/evidence was inspected.
-4. **Separate readiness gates.** Scene quality and engineering readiness are independent mandatory gates. Both pass before Gauntlet.
-5. **Self-repair is pre-Gauntlet engineering work.** Detect, diagnose, fix, and retest bugs before quality iteration.
-6. **Question tool is emergency-only.** Use a real harness question/user-input tool only for an unavoidable user-only manual action after all tools and alternatives have been exhausted.
+1. **Respect the user's authoring mode.** Explicit Blender request → Blender mode. Explicit pure-code request or explicit "no Blender" → Code mode. Unspecified mode → ask one direct question using the real harness question tool before creating assets.
+2. **Never silently switch modes.** If requested Blender or code capabilities are unavailable, report the blocker. Do not substitute the other mode without the user's permission.
+3. **No invented capabilities.** Discover real tool names, descriptions, and schemas before invocation. Never invent commands, renderers, simulators, Blender access, subagents, question tools, or successful results.
+4. **Proof before completion claims.** Never claim created/rendered/saved/fixed/tested/passed/won until the action succeeded and artifact/evidence was inspected.
+5. **Separate readiness gates.** Scene quality and engineering readiness are independent mandatory gates. Both pass before Gauntlet.
+6. **Self-repair is pre-Gauntlet engineering work.** Detect, diagnose, fix, and retest bugs before quality iteration.
 7. **Harness neutrality.** Use portable instructions and only capabilities actually exposed by this harness.
 
 ## Modes
 
-- **Create/improve scene:** execute the workflow below.
-- **Prepare prompt:** use companion physiverse-prompt if installed; return its prompt, do not claim execution.
-- **Gauntlet request:** only after both readiness gates are proven to pass.
+- **Blender mode:** create the scene/assets inside Blender using its real available UI, Python API, or other exposed Blender integration. Prefer reproducible Blender scripting where appropriate, but honour the user's request to work in Blender. Save the requested .blend file and any exports, then reopen/inspect them. Do not fall back to pure-code external scene creation unless the user authorizes a mode switch.
+- **Code mode:** create the scene and every deliverable asset through source code/procedural generation and code-capable tools. Do not use Blender, .blend files, GUI modeling, or manual sculpting.
+- **Unspecified:** invoke the harness's actual question tool and ask exactly: "Asset authoring mode: Blender or pure code?" Do not begin asset creation until answered. If the harness exposes no question tool, ask this one concise clarification in ordinary conversation; do not invent a tool or silently choose.
+- **Prepare prompt:** use companion physiverse-prompt if installed; it follows the same mode-selection contract and does not claim prompt execution.
+- **Gauntlet request:** only start after both readiness gates are proven to pass.
 - **Inspect/explain:** report actual state without pretending to use missing tools.
+
+Once chosen, keep the mode fixed for the entire task and all sub-models/assets. Re-ask only if the user changes the mode or gives conflicting instructions.
 
 ## Phase 0 — Discover harness
 
-Read references/capability-discovery.md. Inspect the active tool inventory and schemas. Record exact capabilities as AVAILABLE, UNAVAILABLE, or UNKNOWN: code/files, code execution, geometry/scene creation, physics simulation, materials/shaders/textures, rendering/export, output inspection, subagents/fresh contexts, checkpoints, and question/user-input mechanism.
+Read references/capability-discovery.md. Inspect the active tool inventory and schemas. Record exact capabilities as AVAILABLE, UNAVAILABLE, or UNKNOWN: file/code tools, Blender UI/API/runtime, procedural geometry, physics simulation, materials/shaders/textures, rendering/export, output inspection, subagents/fresh contexts, checkpoints, and question/user-input mechanism.
 
-Test minimal non-destructive calls. If subagents exist, assign independent asset units; every sub-model must return source code for each asset it creates plus dependencies, run evidence, output path, validation, and hashes. If subagents are unavailable, work sequentially with explicit role separation; never claim parallel work happened.
+Test minimal non-destructive calls. If subagents exist, assign independent asset units; every sub-model must follow the selected mode and return artifacts plus provenance/evidence. If subagents are unavailable, work sequentially with explicit role separation; never claim parallel work happened.
 
-## Phase 1 — Goal and evidence
+## Phase 1 — Goal, evidence, and mode selection
 
-Extract the goal, deliverables, scene details, physical behaviours, constraints, references, camera/view requirements, output formats, and completion criteria. Reuse known context; do not ask for repeated information. Tag claims OBSERVED, INFERRED, or CREATIVE. Never represent uncertainty as measurement.
+Extract the goal, deliverables, scene details, physical behaviours, constraints, references, camera/view requirements, output formats, and completion criteria. Reuse known context; do not ask for repeated information. Tag scene claims OBSERVED, INFERRED, or CREATIVE.
+
+Determine the authoring mode from the user's explicit instruction in the current task/context:
+- "Blender", "in Blender", "Blender file", or equivalent affirmative request selects BLENDER.
+- "pure code", "code se", "programmatically", "no Blender", or equivalent explicit request selects CODE.
+- Negated mentions such as "not Blender" mean CODE.
+- If absent or conflicting, use one real harness question tool to ask the exact mode-selection question above.
+Do not treat "make a 3D scene" alone as a mode choice.
 
 For Gauntlet, establish a named, fetchable, comparable Quality Bar. Prefer exact user references. If a comparator cannot be fetched, label the bar PROVISIONAL and do not claim a blind win.
 
-## Phase 2 — Heavy code-native base
+## Phase 2 — Heavy hyperreal base in selected mode
 
-Read references/code-only-assets.md and references/dual-reality-quality-bar.md. Build the strongest feasible full 3D base using code-generated geometry, procedural meshes, shader programs, material definitions, textures, lighting, cameras, constraints, and animation. Choose actual languages/libraries only after tool discovery.
+Read references/asset-authoring-modes.md and references/dual-reality-quality-bar.md.
 
-All asset-producing sub-models must return source code, not just images or verbal claims. No Blender, stock/downloaded models, premade texture packs, or image generation. Run high-fidelity simulation where required; choose fine-grained resolution for relevant physical details and test solver stability/convergence. Point count alone is not realism.
+### If BLENDER
 
-Do not stop at a plan, preview, placeholder, or source-code draft. Use a real available code-capable renderer and inspect the generated artifact.
+Verify that Blender is actually accessible through the active harness. Use Blender-native scene construction and operations. Use Blender Python/API for reproducible generation where it fits; use UI interaction only when the harness exposes it and the user has selected Blender mode. Create native Blender scene objects, geometry, materials, shaders/nodes, lighting, cameras, simulations, and animation as appropriate. Save a real .blend file, plus requested exports. Reopen the .blend/output and inspect the result. Record Blender version, mode, operations, scripts (if any), outputs, and hashes.
+
+If Blender is unavailable, try only legitimate Blender access routes exposed by the harness. Do not silently switch to Code mode. Report BLOCKED or ask for a genuinely necessary manual action only when one remains.
+
+### If CODE
+
+Create the strongest feasible complete scene and assets using source code, procedural meshes, shaders, materials, textures, lights, cameras, constraints, and animation. Do not use Blender, .blend, GUI modeling, or manual sculpting. Each asset-producing sub-model must return source code and execution evidence, not just an image or verbal claim.
+
+### Shared requirements
+
+Both modes must use appropriate high-fidelity physical simulation, adaptive detail, and real rendering where required. No fake preview, placeholder, or stock asset shortcut. Inspect actual generated output. Point count alone is not realism.
 
 ## Phase 3 — Engineering bring-up and self-repair
 
-Read references/pre-gauntlet-readiness.md and references/claims-and-escalation.md. Complete the workflow integration needed for the task. The representative path must actually run:
+Read references/pre-gauntlet-readiness.md and references/claims-and-escalation.md. Complete the workflow integration required for the selected mode. The representative path must run:
 
-reference/parameters → code-generated scene → actual simulation → actual rendering → inspectable artifact.
+reference/parameters → selected-mode scene/assets → actual simulation → actual rendering → inspectable output.
 
-Run relevant syntax/type/build checks, unit tests, simulation diagnostics, renderer checks, integration and regression tests. For each failure: reproduce and preserve evidence; localize; diagnose root cause; repair; rerun focused tests; rerun dependent/end-to-end/regression tests; keep the fix only when evidence passes, otherwise restore last known-good checkpoint. Never suppress errors or weaken tests.
+Run relevant syntax/type/build checks, simulation diagnostics, renderer checks, integration and regression tests. For each failure: reproduce/preserve evidence; localize; diagnose root cause; repair; rerun focused tests; rerun dependent/end-to-end/regression tests; keep the fix only when evidence passes, otherwise restore last known-good checkpoint. Never suppress errors or weaken tests.
 
 ## Phase 4 — Two readiness gates
 
 - **Scene-Quality Gate:** Actual Scene Reality, Physical Validity, and Hyperreality all pass.
-- **Engineering-Readiness Gate:** required orchestration works; scene → simulation → rendering → inspectable artifact succeeds; every asset traces to source code; self-repair checks ran; blockers resolved; regression tests pass; evidence checkpointed.
+- **Engineering-Readiness Gate:** selected-mode workflow works; scene → simulation → rendering → inspectable artifact succeeds; all assets have appropriate mode-specific provenance; self-repair checks ran; blockers resolved; regression tests pass; evidence checkpointed.
 
 If either fails, stay in BASE_BUILD or ENGINEERING_BRINGUP. Gauntlet is blocked. On real limits or user stop, checkpoint and report PAUSED/INCOMPLETE, never READY.
 
@@ -63,14 +84,14 @@ If either fails, stay in BASE_BUILD or ENGINEERING_BRINGUP. Gauntlet is blocked.
 
 Read references/gauntlet-protocol.md and docs/GAUNTLET_MERGE_NOTES.md. Freeze/hash the actual Quality Bar. Split into judgeable units. Pair builder with separate fresh-context blind critic. Critic sees anonymized candidate/reference evidence, not builder identity, intent, or self-rating.
 
-Require direct verdict: CANDIDATE_WINS, BAR_WINS, TIE, or INSUFFICIENT_EVIDENCE, plus the largest gap and evidence. Scores may diagnose but cannot replace comparison or override mandatory gates. Escalate from targeted repair to alternative method, independent builder, or redesign. Preserve best candidate and round records. No fixed round count means success. Resource limits cause checkpoint/pause. End only on evidenced bar win or user stop.
+Require direct verdict: CANDIDATE_WINS, BAR_WINS, TIE, or INSUFFICIENT_EVIDENCE, plus largest gap and evidence. Scores may diagnose but cannot replace comparison or override mandatory gates. Escalate from targeted repair to alternative method, independent builder, or redesign while preserving the user's selected authoring mode. Preserve best candidate and round records. No fixed round count means success. Resource limits cause checkpoint/pause. End only on evidenced bar win or user stop.
 
 ## Phase 6 — Verify and report
 
-Inspect source; verify every generated asset has source generator; confirm output exists, is non-empty, and format is valid; compute hashes; reopen and inspect renders; run applicable tests. Record exact tools, results, paths, hashes, limitations, and readiness state.
+Inspect final assets and source/provenance; confirm output exists, is non-empty, and format is valid; compute hashes; reopen/inspect renders and native project files; run applicable tests. Record exact tools, selected mode, results, paths, hashes, limitations, and readiness states.
 
-Statuses: NOT_STARTED, BASE_BUILD, ENGINEERING_BRINGUP, BLOCKED, READY_FOR_GAUNTLET, GAUNTLET_ACTIVE, WON, PAUSED, USER_STOPPED, INCOMPLETE, UNVERIFIED.
+Statuses: NOT_STARTED, MODE_SELECTION_REQUIRED, BASE_BUILD, ENGINEERING_BRINGUP, BLOCKED, READY_FOR_GAUNTLET, GAUNTLET_ACTIVE, WON, PAUSED, USER_STOPPED, INCOMPLETE, UNVERIFIED.
 
 ## Required references
 
-Load as needed: references/capability-discovery.md, code-only-assets.md, pre-gauntlet-readiness.md, dual-reality-quality-bar.md, gauntlet-protocol.md, claims-and-escalation.md.
+Load as needed: references/capability-discovery.md, asset-authoring-modes.md, pre-gauntlet-readiness.md, dual-reality-quality-bar.md, gauntlet-protocol.md, claims-and-escalation.md.

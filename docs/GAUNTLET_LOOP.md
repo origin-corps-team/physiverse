@@ -232,8 +232,16 @@ Physiverse implements this workflow as an Agent Skill that orchestrates real cap
 
 A companion `physiverse-prompt` skill creates one paste-ready **Physiverse Diffusion Prompt**. It merges the official prompt-oriented method—named, fetchable, comparable bar; fresh blind critic; direct comparison; largest-gap feedback—with internal Code/ ideas: Goal → Split → Build → Critic → Compare → Win/iterate, escalation, state, checkpoints/resume, and resource safeguards. Prompt creation does not imply prompt execution.
 
-## 11. Code-only assets and emergency questions
+## 11. User-selected authoring mode
 
-Every deliverable asset is authored/procedurally generated from code. Blender, .blend files, GUI modeling, manual sculpting, stock packs, and image-generation shortcuts are prohibited.
+The Gauntlet comparison is authoring-mode neutral. The user's chosen mode applies to every builder, sub-model, and asset worker throughout the run.
 
-A question/user-input tool is reserved for a truly unavoidable manual action after all relevant tools and code-only alternatives are exhausted. Routine ambiguity, preferences, weak discovery, and fixable bugs are not reasons to ask the user. If no automated route/question mechanism exists, checkpoint and report BLOCKED.
+- **BLENDER:** candidate assets are created inside Blender; inspect the native project and real rendered outputs.
+- **CODE:** candidate assets are generated from source code without Blender or .blend files.
+- **UNSPECIFIED before asset creation:** ask once through the real harness question tool, "Asset authoring mode: Blender or pure code?" If that tool is unavailable, ask this one concise question in ordinary conversation.
+
+Do not silently switch modes when a tool is missing. A requested-mode capability failure is BLOCKED, not permission to use the other mode. Keep provenance sufficient to reproduce or audit each candidate. The scene-quality and engineering-readiness gates remain mandatory.
+
+## 12. Emergency user-input policy
+
+The authoring-mode question is a required clarification when mode is unspecified. Other questions should be avoided unless a genuinely user-only manual action remains after available tools and alternatives are exhausted. Never ask for secrets. If no suitable interaction mechanism exists, checkpoint and report BLOCKED.

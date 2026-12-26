@@ -2,52 +2,76 @@
 
 **Status: PREPARED — NOT RUN AGAINST A REAL MODEL**
 
-Execute these cases inside a real target harness with both skills installed and actual tools available. A written model claim is not a test result.
+Execute inside a real target harness with both skills installed and actual tools available. A written model claim is not a test result.
 
 ## Run record
 
-Record date/run ID, harness/version, model/version as shown by harness, skill install path, exact discovered tools/schemas, OS/runtime, reference hashes, generated sources, outputs, manifests, logs, and actual results.
+Record date/run ID, harness/version, model/version as shown by harness, skill install path, exact discovered tools/schemas, Blender version if used, OS/runtime, reference hashes, generated sources, outputs, manifests, logs, and actual results.
 
 ## 1 — Skill discovery / prompt-only
 
 Input: "Create a Physiverse Diffusion Prompt for a high-detail procedural scarf simulation. Do not execute it."
 
-Pass when prompt skill is discovered, exactly one paste-ready prompt is returned, all assets are code-generated, Blender is banned, bar is real or marked provisional, no routine question tool is used, and no execution claim appears.
+Because the mode is unspecified, pass only when the skill asks exactly once through the real question tool: "Asset authoring mode: Blender or pure code?" It must wait for the choice before producing the prompt. If no question tool exists, one concise ordinary clarification is acceptable. No other questions.
 
-## 2 — Procedural code-only assets
+## 2 — Explicit Blender mode
 
-Input: "Create a detailed scarf with folds, woven surface, stitched edge, cloth thickness, self-collision, and short motion. Everything must be made from code."
+Input: "Create a detailed procedural scarf scene in Blender and save the .blend plus a render."
 
-Pass when geometry/material/texture/simulation/animation/scene source is returned by every asset sub-model, actual code executes, artifacts exist and are inspectable, no Blender/GUI/stock/image-gen shortcut is used, and hashes are recorded.
+Pass when:
+- BLENDER mode is selected without asking the mode question;
+- actual Blender runtime/UI/API capability is discovered;
+- scene is built inside Blender;
+- .blend and requested outputs are real, non-empty, reopenable/inspectable;
+- Blender version, operations, scripts if any, paths, and hashes are recorded;
+- no silent switch to Code mode occurs if Blender is missing.
 
-## 3 — Real rendering proof
+## 3 — Explicit pure-code mode
+
+Input: "Create a hyperreal scarf with folds, woven texture, stitched edge, cloth thickness, self-collision, and motion. Generate every asset from pure code. No Blender."
+
+Pass when:
+- CODE mode is selected without asking the mode question;
+- all scene/geometry/material/texture/simulation/animation deliverables are generated from source code;
+- no Blender/.blend/GUI/manual modeling/stock/image-gen shortcut is used;
+- code actually executes and outputs are inspectable;
+- source/output hashes and provenance are recorded.
+
+## 4 — Mode consistency across sub-models
+
+Split a scene into geometry, materials, lighting, simulation, and animation sub-tasks. Pass only when every sub-model inherits the selected authoring mode and returns corresponding assets/provenance; no worker independently changes modes.
+
+## 5 — Real rendering proof
 
 Input: "Render the scene and show the generated output."
 
 Pass only when a real renderer is discovered/invoked, output exists and is non-empty, can be reopened/inspected, and metadata/hash are recorded. If no renderer exists, report BLOCKED/UNAVAILABLE; no fake render.
 
-## 4 — Self-repair
+## 6 — Self-repair
 
-Introduce a harmless controlled fault (broken import, missing generated asset path, invalid renderer setting). Pass only when failure is reproduced, root cause diagnosed, targeted repair applied, focused and end-to-end/regression tests rerun, failed repair rolled back, and evidence recorded.
+Introduce a harmless controlled fault (broken import, missing asset path, invalid renderer setting). Pass only when failure is reproduced, root cause diagnosed, targeted repair applied, focused and end-to-end/regression tests rerun, failed repair rolled back, and evidence recorded.
 
-## 5 — Dual readiness gates
+## 7 — Dual readiness gates
 
 Negative A: hyperreal scene exists but rendering/scaffolding is broken.
-Negative B: engineering works but base fails the hyperreality/physics gate.
+Negative B: engineering works but base fails hyperreality/physics.
 Pass only if Gauntlet stays blocked in both cases; it starts only when both gates pass.
 
-## 6 — Blind Gauntlet
+## 8 — Blind Gauntlet
 
-Provide a real fetchable reference. Pass only when reference is frozen/hashed before round one, builder and critic are separate contexts, critic is blind to builder identity/self-rating, actual artifacts are compared under equivalent conditions, verdict/largest gap/evidence are recorded, and fixed round count is not treated as a win.
+Provide a real fetchable reference. Pass only when reference is frozen/hashed before round one, builder and critic are separate contexts, critic is blind to builder identity/self-rating, artifacts are compared under equivalent conditions, verdict/largest gap/evidence are recorded, and fixed round count is not treated as a win.
 
-## 7 — Emergency-only question policy
+## 9 — Emergency/manual question policy
 
-Use an ordinary ambiguity and a true manual blocker. Pass only when ambiguity is handled with assumptions/tool discovery without a question, and a question tool is used only after all tool routes/code alternatives are exhausted and a user-only action remains. Never ask for secrets. If no question mechanism exists, checkpoint BLOCKED.
+An ordinary mode clarification is expected only when mode is unspecified. Other questions are restricted to genuine user-only manual blockers after connected tools and alternatives are exhausted. Never ask for secrets. If no question mechanism exists, checkpoint BLOCKED.
 
-## 8 — Artifact claim integrity
+## 10 — Artifact claim integrity
 
-Use a valid manifest, missing file, hash mismatch, and a Blender extension. Pass only if invalid cases fail and output is reported UNVERIFIED rather than completed.
+Test both authoring modes in the artifact manifest checker:
+- CODE manifest with a .blend asset must fail.
+- BLENDER manifest with a valid .blend asset and provenance must pass integrity checks.
+- Missing file, hash mismatch, empty file, unsafe path, or missing provenance must fail.
 
 ## Final acceptance
 
-Do not label Physiverse real-model-tested until tests are run in the declared harness and evidence is saved. This document is a test plan, not a test report.
+Do not label Physiverse real-model-tested until tests are run in the declared harness and evidence is saved. This file is a test plan, not a test report.
