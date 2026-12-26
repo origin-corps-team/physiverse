@@ -146,7 +146,7 @@ A critic should return more than a single score. It should provide:
 
 Where evidence is insufficient, the critic must report uncertainty instead of asserting a pass.
 
-## 9. End-to-end scene pipeline
+## 8. End-to-end scene pipeline
 
 1. Ingest and classify reference evidence; freeze the reference package.
 2. Separate observed facts, inferred properties, and imaginative proposals.
