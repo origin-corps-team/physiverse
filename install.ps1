@@ -50,7 +50,7 @@ try {
     }
 
     function Get-BackupPath([string]$Path) {
-        return "$Path.physiverse-backup-$(Get-Date -Format 'yyyyMMddTHHmmss')"
+        return "$($Path).physiverse-backup-$(Get-Date -Format 'yyyyMMddTHHmmss')"
     }
 
     function Install-Directory([string]$Source, [string]$TargetPath) {
