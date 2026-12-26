@@ -62,8 +62,12 @@ else
   [ -n "$SOURCE_ROOT" ] || { echo "Could not locate the extracted Physiverse repository." >&2; exit 2; }
 fi
 
-mkdir -p "$DEST"
-DEST="$(cd "$DEST" && pwd -P)"
+if [ "$DRY_RUN" -eq 1 ]; then
+  case "$DEST" in /*) ;; *) DEST="$PWD/$DEST" ;; esac
+else
+  mkdir -p "$DEST"
+  DEST="$(cd "$DEST" && pwd -P)"
+fi
 
 backup_path() {
   printf '%s.physiverse-backup-%s' "$1" "$(date -u +%Y%m%dT%H%M%SZ)"
@@ -167,7 +171,10 @@ fi
 if [ "$TARGET" = "both" ] || [ "$TARGET" = "claude" ]; then
   install_directory "$SOURCE_ROOT/skills/physiverse" "$DEST/.claude/skills/physiverse"
   install_directory "$SOURCE_ROOT/skills/physiverse-prompt" "$DEST/.claude/skills/physiverse-prompt"
-  install_directory "$SOURCE_ROOT/.claude/agents" "$DEST/.claude/agents"
+  for agent_file in "$SOURCE_ROOT"/.claude/agents/physiverse-*.md; do
+    [ -f "$agent_file" ] || continue
+    install_file "$agent_file" "$DEST/.claude/agents/$(basename "$agent_file")"
+  done
 fi
 
 install_file "$SOURCE_ROOT/AGENTS.md" "$DEST/AGENTS.md"

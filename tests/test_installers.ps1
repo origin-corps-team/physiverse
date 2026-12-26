@@ -6,6 +6,9 @@ $temp = Join-Path ([IO.Path]::GetTempPath()) ("physiverse-smoke-" + [guid]::NewG
 
 try {
     $both = Join-Path $temp "both"
+    $existingAgents = Join-Path $both ".claude/agents"
+    New-Item -ItemType Directory -Path $existingAgents -Force | Out-Null
+    Set-Content -LiteralPath (Join-Path $existingAgents "user-agent.md") -Value "pre-existing-user-agent"
     & (Join-Path $repoRoot "install.ps1") -Target Both -Destination $both
     $required = @(
         ".agents/skills/physiverse/SKILL.md",

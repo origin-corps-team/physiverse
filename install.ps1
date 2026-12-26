@@ -23,7 +23,7 @@ $tempRoot = $null
 
 try {
     if (-not [string]::IsNullOrWhiteSpace($PSScriptRoot)) {
-        $candidate = Split-Path -Parent $PSScriptRoot
+        $candidate = $PSScriptRoot
         if (Test-Path (Join-Path $candidate "skills/physiverse/SKILL.md")) {
             $sourceRoot = $candidate
         }
@@ -136,7 +136,11 @@ try {
     if ($Target -eq "Both" -or $Target -eq "Claude") {
         Install-Directory (Join-Path $sourceRoot "skills/physiverse") (Join-Path $destinationRoot ".claude/skills/physiverse")
         Install-Directory (Join-Path $sourceRoot "skills/physiverse-prompt") (Join-Path $destinationRoot ".claude/skills/physiverse-prompt")
-        Install-Directory (Join-Path $sourceRoot ".claude/agents") (Join-Path $destinationRoot ".claude/agents")
+        $agentSource = Join-Path $sourceRoot ".claude/agents"
+        $agentDestination = Join-Path $destinationRoot ".claude/agents"
+        Get-ChildItem -LiteralPath $agentSource -Filter "physiverse-*.md" -File | ForEach-Object {
+            Install-File $_.FullName (Join-Path $agentDestination $_.Name)
+        }
     }
 
     Install-File (Join-Path $sourceRoot "AGENTS.md") (Join-Path $destinationRoot "AGENTS.md")

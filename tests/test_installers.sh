@@ -6,6 +6,8 @@ TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
 bash -n "$ROOT/install.sh"
+mkdir -p "$TMP/project/.claude/agents"
+printf 'pre-existing-user-agent\n' > "$TMP/project/.claude/agents/user-agent.md"
 "$ROOT/install.sh" --target both --dest "$TMP/project"
 
 test -f "$TMP/project/.agents/skills/physiverse/SKILL.md"
