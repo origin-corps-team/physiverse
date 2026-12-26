@@ -15,7 +15,35 @@ For Physiverse, the relevant reference is the **Dual Reality Quality Bar**:
 
 The critic should receive the reference, candidate artifacts, and evaluation instructions—not the builder's persuasive explanation of why its output should pass. This reduces self-evaluation bias.
 
-## 2. Run lifecycle
+## 2. Pre-Gauntlet stage: heavy base build
+
+The Gauntlet is a refinement loop, not the mechanism for creating the first acceptable-quality draft. Before its first round, Physiverse must complete a dedicated **Heavy Hyperreality Base Build**.
+
+During this stage, Physiverse:
+
+- builds the full 3D scene at high fidelity from the frozen reference package;
+- performs heavy physical simulation from the outset, rather than starting with a low-resolution final candidate;
+- uses adaptively refined geometry, particles, mesh elements, or other solver representations wherever the relevant physical detail requires them;
+- improves materials, lighting, geometry, interactions, and temporal coherence until the base reaches the configured hyperreal quality target;
+- checks scene fidelity, physical validity, numerical stability, and required convergence;
+- saves the strongest valid base as a reproducible baseline.
+
+### Gauntlet entry gate
+
+The loop may start only after the base itself passes all of these conditions:
+
+1. **Actual Scene Reality:** the base meets the configured reference-fidelity threshold.
+2. **Physical validity:** mandatory physical, stability, and convergence checks pass.
+3. **Hyperreality:** the base reaches the configured hyperreality quality threshold; a merely plausible or unfinished draft is insufficient.
+4. **Baseline integrity:** critical defects are resolved, assumptions are documented, and artifacts/configuration are checkpointed.
+
+A one-time baseline gate check is allowed, but it is not a Gauntlet iteration. If the base fails any condition, remain in the heavy-build stage and improve or re-simulate it. Never start the loop by lowering the entry threshold.
+
+If resource or safety limits prevent completion, checkpoint the best valid base and pause with status **base build incomplete**. The loop remains blocked until the entry gate is actually passed. User stop requests always take precedence.
+
+Once the gate passes, freeze the hyperreal-ready base as the Gauntlet starting baseline. The subsequent Builder–Critic rounds focus on further measurable improvements and must not discard the baseline for a weaker candidate.
+
+## 3. Run lifecycle
 
 ### Phase 1 — Goal
 
@@ -70,7 +98,7 @@ If an iteration ties or regresses, retain the best known candidate and record wh
 
 After individual units pass, evaluate the integrated scene as a whole. Re-run cross-component tests because individually successful geometry, materials, simulation, and rendering can still fail when combined.
 
-## 3. Physiverse-specific test families
+## 4. Physiverse-specific test families
 
 ### Scene fidelity
 
@@ -101,7 +129,7 @@ After individual units pass, evaluate the integrated scene as a whole. Re-run cr
 - scene, simulation, and rendering use consistent transforms and units;
 - the final output can be recreated from the recorded inputs and configuration.
 
-## 4. Iteration strategy
+## 5. Iteration strategy
 
 Escalate based on the failure, rather than blindly repeating the same attempt:
 
@@ -112,13 +140,13 @@ Escalate based on the failure, rather than blindly repeating the same attempt:
 
 Keep the failure history. Do not erase earlier results just because a later attempt looks better.
 
-## 5. Modes and run limits
+## 6. Modes and run limits
 
 A run profile may configure its strictness, required critic evidence, score thresholds, maximum rounds, time budget, and cost budget. More demanding profiles should increase verification depth and evidence requirements.
 
 No mode should imply uncontrolled infinite execution. When a limit is reached, pause at a safe checkpoint, summarize the unresolved gaps, and allow the user to stop, revise the budget, or resume. A user stop request takes precedence.
 
-## 6. Checkpoint and audit record
+## 7. Checkpoint and audit record
 
 Persist enough information to resume and audit a run:
 
@@ -152,7 +180,7 @@ A proposed directory layout is:
 
 Checkpoint writes should be validated before the run is allowed to rely on them. A resumed run must verify that its reference and configuration still match the recorded hashes.
 
-## 7. Acceptance and stop conditions
+## 8. Acceptance and stop conditions
 
 A successful run requires:
 
@@ -164,6 +192,6 @@ A successful run requires:
 
 Pause or stop when the configured resource limit is reached, progress has stalled, evidence is invalid, or the user requests a stop. Suspiciously perfect scores, missing evidence, and repeated identical scores should trigger review—not automatic acceptance.
 
-## 8. Honest implementation status
+## 9. Honest implementation status
 
 This file specifies the intended workflow. It does not claim that the repository currently contains a functioning multi-agent builder, fresh-context critic, physics test harness, checkpoint manager, or automated Gauntlet runtime. Those are implementation tasks. Each capability should be marked supported only after executable tests demonstrate it.

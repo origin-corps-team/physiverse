@@ -7,6 +7,7 @@ Physiverse is a physics-first, 3D-native visual creation and world-simulation sk
 - **3D-native construction:** represent the scene as editable geometry, materials, lights, cameras, and physical entities rather than treating a flat image as the source of truth.
 - **Reality before embellishment:** observed scene evidence and physical constraints are authoritative.
 - **Hyperreal imagination:** the system may propose richer detail and more expressive visual results, but imaginative additions must remain distinguishable from observed facts and physically plausible.
+- **Heavy hyperreal base first:** begin with a high-fidelity, compute-intensive scene build and simulation; do not start the Gauntlet until the base itself reaches the Hyperreality entry bar.
 - **Adaptive simulation detail:** allocate resolution where it affects the result, then verify stability and convergence instead of using raw point count as a realism score.
 - **Independent quality checks:** use a separate critic and reproducible tests to compare each candidate against a frozen reference.
 

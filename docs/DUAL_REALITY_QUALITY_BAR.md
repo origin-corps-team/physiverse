@@ -76,6 +76,34 @@ For cloth, resolution alone is not enough. The model also needs suitable stretch
 
 **Rule:** increase resolution to capture relevant detail, but never sacrifice physical correctness, solver stability, or reproducibility merely to increase point count.
 
+## 4.1. Initial heavy build and Hyperreality entry gate
+
+Physiverse must create its strongest feasible base scene **before** starting the Gauntlet Loop. The first construction pass is not a cheap preview, low-resolution placeholder, or intentionally rough draft. It begins with a high-fidelity build and heavy simulation appropriate to the scene.
+
+The initial base-build stage should:
+
+1. Construct the complete 3D scene from the frozen source evidence, including geometry, materials, lighting, cameras, and required interactions.
+2. Run high-fidelity physical simulation from the outset, using suitably fine-grained representations for all physically relevant details.
+3. Spend additional resolution and solver effort where folds, fine structures, contacts, deformation, stress, or close-up details require it.
+4. Refine, re-simulate, and improve the base until further changes no longer produce meaningful quality gains within the declared resource and stability limits.
+5. Preserve the strongest valid base candidate and its provenance as the pre-Gauntlet baseline.
+
+### Mandatory entry conditions
+
+The Gauntlet Loop must **not** begin merely because a first render or simulation exists. Its entry gate opens only when the base candidate itself:
+
+- meets the configured Actual Scene Reality threshold;
+- passes the Physical-Validity Gate, including stability and required convergence checks;
+- reaches the configured Hyperreality Imagination threshold for coherent detail, materials, lighting, and motion;
+- has no unresolved critical defects or unsupported claims that would invalidate the baseline;
+- has a saved, reproducible artifact and run manifest.
+
+A one-time baseline assessment may verify these conditions; this is an entry check, not the iterative Builder–Critic Gauntlet. If any condition fails, Physiverse remains in the base-build stage and continues targeted construction, refinement, and simulation. It does not lower the entry bar to start the loop early.
+
+If a resource or safety limit is reached before the entry conditions pass, checkpoint the best valid base, mark the run **base build incomplete**, and pause. Do not label it hyperreal-ready and do not start the Gauntlet until the user resumes and the entry gate passes.
+
+**Transition rule:** Heavy base simulation and refinement first → hyperreality-ready baseline verified → Gauntlet Loop begins. The Gauntlet then improves an already strong hyperreal base rather than being responsible for turning an underdeveloped draft into one.
+
 ## 5. Reference package and freeze
 
 Before a Gauntlet run, freeze a versioned reference package. It should contain, when available:
@@ -118,17 +146,16 @@ A critic should return more than a single score. It should provide:
 
 Where evidence is insufficient, the critic must report uncertainty instead of asserting a pass.
 
-## 8. End-to-end scene pipeline
+## 9. End-to-end scene pipeline
 
-1. Ingest and classify reference evidence.
+1. Ingest and classify reference evidence; freeze the reference package.
 2. Separate observed facts, inferred properties, and imaginative proposals.
-3. Build the 3D scene and record assumptions.
-4. Choose physical models and adaptive simulation resolution.
-5. Simulate and run physical probes.
-6. Render with documented camera, lighting, and material settings.
-7. Evaluate against the Actual Scene Reality Bar, Physical-Validity Gate, and Hyperreality Imagination Bar.
-8. Diagnose failures, revise the scene or model, and re-simulate.
-9. Preserve the accepted artifact and its complete run record.
+3. Build the complete 3D scene as a high-fidelity base, not as a low-resolution final proxy.
+4. Run heavy, high-fidelity simulation and adaptive fine-grained refinement.
+5. Render and improve the base until it meets the Hyperreality entry gate while passing scene-fidelity and physical-validity checks.
+6. Save and verify the hyperreal-ready baseline and its run manifest.
+7. Only now start the Gauntlet Loop for independent critique, comparison, and further improvement.
+8. Preserve the accepted artifact and its complete run record.
 
 ## 9. Non-goals and safeguards
 
