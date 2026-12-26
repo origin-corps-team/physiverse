@@ -4,7 +4,7 @@ Merges the official prompt-oriented Gauntlet method and useful internal Code/ de
 
 ## Preconditions
 
-Do not start before heavy hyperreal base and both readiness gates pass. Gauntlet is comparative quality refinement, not initial creation or engineering repair.
+Do not start before the heavy hyperreal base and both readiness gates pass. Gauntlet is comparative quality refinement, not initial creation, mode selection, or engineering repair. All builders and sub-models inherit the user's selected authoring mode (BLENDER or CODE).
 
 ## 0 — Goal and bar
 
@@ -16,11 +16,11 @@ Break into independently judgeable geometry, object groups, cloth/deformable reg
 
 ## 2 — Builder
 
-Build each unit from code-generated assets only. Record source, outputs, config, tools invoked, and reproduction steps. Use parallel sub-models only if harness supports them; otherwise work sequentially.
+Build each unit in the selected authoring mode. In BLENDER mode, create and manage scene assets inside Blender and preserve the native project plus provenance. In CODE mode, generate all assets from source code without Blender. Record mode, source/project artifacts, outputs, config, tools invoked, and reproduction steps. Use parallel sub-models only if the harness supports them; otherwise work sequentially.
 
 ## 3 — Fresh blind critic
 
-A separate fresh-context critic sees the bar and anonymized evidence, not builder identity, intent, or self-rating. It inspects actual source/output and runs tests. Verdict: CANDIDATE_WINS, BAR_WINS, TIE, or INSUFFICIENT_EVIDENCE. State largest remaining gap and evidence.
+A separate fresh-context critic sees the bar and anonymized evidence, not builder identity, intent, or self-rating. It inspects actual candidate artifacts and runs tests. Verdict: CANDIDATE_WINS, BAR_WINS, TIE, or INSUFFICIENT_EVIDENCE. State largest remaining gap and evidence.
 
 ## 4 — Compare
 
@@ -29,15 +29,15 @@ Compare candidate, frozen bar, and best prior candidate under equivalent camera/
 ## 5 — Iterate/escalate
 
 1. targeted fix of largest evidenced gap;
-2. alternative representation/material/solver/procedural method;
-3. independent builder/strategy;
+2. alternative representation/material/solver/procedural method within the selected authoring mode;
+3. independent builder/strategy using the same mode;
 4. deconstruct and redesign if repeated evidence shows current approach is unsuitable.
 
-Keep best verified candidate; never overwrite with weaker.
+Never switch modes inside a Gauntlet round unless the user explicitly changes the mode. Keep best verified candidate; never overwrite with weaker.
 
 ## State and stop
 
-Record config, bar hash, builder outputs, source/output hashes, critic verdict/evidence, gaps, tests, regressions, resource use, and timestamps. Save resumable state/progress report. No fixed round count means success. Win only on evidenced blind win with gates still passing, or user stop. Budget/capability/safety limit = checkpoint and PAUSE, not fake win.
+Record config, selected authoring mode, bar hash, builder outputs, source/project/output hashes, critic verdict/evidence, gaps, tests, regressions, resource use, and timestamps. Save resumable state/progress report. No fixed round count means success. Win only on evidenced blind win with gates still passing, or user stop. Budget/capability/safety limit = checkpoint and PAUSE, not fake win.
 
 ## Multi-critic
 
