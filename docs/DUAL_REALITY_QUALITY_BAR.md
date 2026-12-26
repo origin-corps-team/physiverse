@@ -209,3 +209,18 @@ Where evidence is insufficient, the critic must report uncertainty instead of as
 ## 10. Implementation boundary
 
 This document defines intended behaviour and acceptance criteria. It does not, by itself, implement a renderer, physics solver, adaptive mesher, critic model, or automated verification service. Those components must be built and tested separately before Physiverse can claim runtime support.
+
+
+## 11. Portable skill boundary and code-only assets
+
+Physiverse is a portable Agent Skill that orchestrates capabilities supplied by the active harness. It is not a standalone renderer, physics engine, desktop application, or Blender project.
+
+Every deliverable asset must be generated from source code or reproducible procedural code. This includes geometry, meshes, materials, shaders, textures, environment data, camera/light rigs, animation, and simulation setup. Blender, .blend files, GUI modeling, manual sculpting, stock asset packs, and image-generation shortcuts are prohibited. Renders are allowed only as outputs of a code-authored scene executed by a real renderer.
+
+The skill discovers actual harness tools and schemas before invoking them. It must not invent a renderer, simulator, subagent, command, or successful output. Missing capabilities must be reported, never simulated.
+
+## 12. Separate skill-readiness and scene-quality gates
+
+Engineering readiness describes whether the skill's real orchestration workflow works in the active harness; it does not require building a separate Physiverse software product. It requires a real scene → simulation → rendering → inspectable artifact path, self-repair checks, and saved source/output evidence.
+
+Scene quality is independent: Actual Scene Reality, Physical Validity, and Hyperreality must pass. Both gates are mandatory before Gauntlet.

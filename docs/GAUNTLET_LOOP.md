@@ -224,3 +224,16 @@ Pause or stop when the configured resource limit is reached, progress has stalle
 ## 9. Honest implementation status
 
 This file specifies the intended workflow. It does not claim that the repository currently contains a functioning multi-agent builder, fresh-context critic, physics test harness, checkpoint manager, or automated Gauntlet runtime. Those are implementation tasks. Each capability should be marked supported only after executable tests demonstrate it.
+
+
+## 10. Portable skill and prompt-compiler boundary
+
+Physiverse implements this workflow as an Agent Skill that orchestrates real capabilities exposed by the active harness. It does not require a standalone engine or hardcode vendor-specific calls.
+
+A companion `physiverse-prompt` skill creates one paste-ready **Physiverse Diffusion Prompt**. It merges the official prompt-oriented method—named, fetchable, comparable bar; fresh blind critic; direct comparison; largest-gap feedback—with internal Code/ ideas: Goal → Split → Build → Critic → Compare → Win/iterate, escalation, state, checkpoints/resume, and resource safeguards. Prompt creation does not imply prompt execution.
+
+## 11. Code-only assets and emergency questions
+
+Every deliverable asset is authored/procedurally generated from code. Blender, .blend files, GUI modeling, manual sculpting, stock packs, and image-generation shortcuts are prohibited.
+
+A question/user-input tool is reserved for a truly unavoidable manual action after all relevant tools and code-only alternatives are exhausted. Routine ambiguity, preferences, weak discovery, and fixable bugs are not reasons to ask the user. If no automated route/question mechanism exists, checkpoint and report BLOCKED.
