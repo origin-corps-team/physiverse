@@ -1,0 +1,31 @@
+name: validate
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Check installer syntax
+        run: bash -n install.sh
+      - name: Check Python syntax
+        run: python -m py_compile skills/physiverse/scripts/verify_artifact_manifest.py tests/check_package.py
+      - name: Check package and provenance
+        run: python tests/check_package.py
+      - name: Run shell installer smoke tests
+        run: bash tests/test_installers.sh
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run PowerShell installer smoke tests
+        shell: pwsh
+        run: ./tests/test_installers.ps1

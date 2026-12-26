@@ -1,6 +1,6 @@
 # Pre-Gauntlet Readiness
 
-Two independent tracks must pass before Gauntlet. The user's selected authoring mode (BLENDER or CODE) applies across both tracks and every sub-model.
+Two independent tracks must pass before Gauntlet. The user's selected authoring mode (BLENDER or CODE) applies across both tracks and every sub-model/specialist.
 
 ## Track A — Heavy Hyperreality Base
 
@@ -20,6 +20,12 @@ reference/parameters → selected-mode scene/assets → actual simulation → ac
 
 Evidence includes executed tool/command result, source files or native Blender project/operation evidence as appropriate, output path, successful reopen/inspection, and hashes. A mock, unexecuted draft, or log line is insufficient.
 
+## Domain-specialist coverage
+
+Before passing readiness, maintain a Scene Domain Coverage Matrix. Assign one dedicated sub-agent to each applicable scene domain when the harness supports genuine sub-agents; otherwise perform clearly labelled sequential role passes. Consider at least terrain/ground, sky/atmosphere, water, vegetation, structures, props, materials, lighting, camera, physics, animation, environment effects, reference/reality audit, and render/engineering QA. Add scene-specific domains as needed.
+
+Each applicable domain requires a specialist report with inspected artifact/evidence, inherited authoring mode, output/provenance, validation, interfaces, and remaining gaps. Each not-applicable domain requires a reason. No applicable domain may disappear from the matrix. Avoid concurrent writes to shared scene files; the coordinator owns integration. A fake or unavailable sub-agent does not count as coverage.
+
 ## Engineering self-repair
 
 Run available static checks, unit tests, and full representative workflow. Detect/reproduce failures, diagnose root causes, repair, rerun focused/dependent/end-to-end/regression checks, rollback failed repairs to known-good checkpoints, and record remaining defects. Never suppress errors or weaken tests. Pause at resource limits/user stop.
@@ -28,6 +34,6 @@ Run available static checks, unit tests, and full representative workflow. Detec
 
 **Scene-Quality:** Actual Scene Reality faithful; Physical Validity/stability/convergence pass; Hyperreality reaches configured target without violating evidence or physics.
 
-**Engineering-Readiness:** orchestration works in current harness; selected-mode scene→simulation→render→artifact succeeds; all assets have mode-appropriate source/project provenance; self-repair/regressions checked; no release-blocking defect remains; evidence/configuration/baseline checkpointed.
+**Engineering-Readiness:** orchestration works in current harness; selected-mode scene→simulation→render→artifact succeeds; all assets have mode-appropriate source/project provenance; all applicable scene domains have specialist reports; self-repair/regressions checked; no release-blocking defect remains; evidence/configuration/baseline checkpointed.
 
 Gauntlet starts only when both pass. Otherwise remain BASE_BUILD or ENGINEERING_BRINGUP. Hard limit = PAUSED/INCOMPLETE, never READY_FOR_GAUNTLET.

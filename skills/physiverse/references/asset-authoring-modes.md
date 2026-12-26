@@ -1,6 +1,6 @@
 # Asset Authoring Mode Selection
 
-The authoring mode is a user choice, not an assumption. It applies to the whole task and every asset/sub-model.
+The authoring mode is a user choice, not an assumption. It applies to the whole task and every asset/sub-model/specialist.
 
 ## Mode resolution
 
@@ -18,7 +18,7 @@ When UNSPECIFIED, discover the harness's actual question/user-input tool and ask
 
 Use a concise single-select choice if the tool supports it. Do not ask follow-up preference questions. If no question tool is exposed, ask the same one-line clarification in ordinary conversation. Do not start creating assets until the mode is resolved.
 
-Once selected, persist the choice for the task. All sub-models, builders, and asset workers inherit it. Switch only when the user explicitly changes it.
+Once selected, persist the choice for the task. All domain specialists, builders, and asset workers inherit it. Switch only when the user explicitly changes it.
 
 ## BLENDER mode
 
@@ -38,14 +38,8 @@ Once selected, persist the choice for the task. All sub-models, builders, and as
 4. Save source generators and generated outputs separately. Record runtime, dependencies, deterministic seeds/configuration, run evidence, output hashes, and limitations.
 5. A script that has not run is not a created asset. A render that has not been reopened/inspected is UNVERIFIED.
 
-## Rules shared by both modes
+## Domain-specialist contract
 
-- Do not silently use stock assets, premade meshes, texture packs, or image-generation shortcuts as deliverables.
-- User-supplied references may be used as evidence for reconstruction, not represented as newly generated assets.
-- Heavy Hyperreality Base Build, actual simulation/rendering, self-repair, and both readiness gates apply in either mode.
-- The quality bar and Gauntlet comparison are authoring-mode neutral.
-- No completion claims without evidence.
+Each applicable scene domain must have a dedicated specialist owner when genuine sub-agents are available. Every specialist inherits the selected mode; it cannot decide or change the mode. The coordinator must give each specialist a bounded scope and non-overlapping output location, then integrate shared scene state serially. For BLENDER mode, workers use Blender-native operations; for CODE mode, workers generate all deliverables from code and do not use Blender. If no real sub-agent mechanism exists, use sequential domain role passes and report them honestly.
 
-## Sub-model/asset-worker contract
-
-Every worker returns the mode used, source/project artifacts, dependencies, exact execution route, output paths/formats, validation evidence, hashes, and known limitations. For CODE, source-code generators are mandatory for all assets. For BLENDER, provide the .blend/native scene and any scripts used plus evidence of actual Blender operations. No worker may silently choose a different mode.
+Every worker returns the mode used, source/project artifacts, dependencies, exact execution route, output paths/formats, validation evidence, hashes, interfaces, and known limitations. No worker may silently choose a different mode or claim unexecuted work.

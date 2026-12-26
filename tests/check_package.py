@@ -1,0 +1,52 @@
+#!/usr/bin/env python3
+"""Static package checks for the Physiverse repository."""
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+required = [
+    "AGENTS.md",
+    "CLAUDE.md",
+    ".claude/README.md",
+    ".claude/skills/physiverse/SKILL.md",
+    ".claude/skills/physiverse-prompt/SKILL.md",
+    "skills/physiverse/SKILL.md",
+    "skills/physiverse-prompt/SKILL.md",
+    "skills/physiverse/references/subagent-orchestration.md",
+    "install.sh",
+    "install.ps1",
+    "tests/test_installers.sh",
+    "tests/test_installers.ps1",
+    "tests/INSTALL_SMOKE_TEST.md",
+]
+missing = [item for item in required if not (ROOT / item).is_file()]
+if missing:
+    raise SystemExit("Missing package files: " + ", ".join(missing))
+
+readme = (ROOT / "README.md").read_text(encoding="utf-8")
+for link in (
+    "docs/DUAL_REALITY_QUALITY_BAR.md",
+    "docs/GAUNTLET_LOOP.md",
+    "docs/GAUNTLET_MERGE_NOTES.md",
+    "skills/physiverse/references/subagent-orchestration.md",
+    "ATTRIBUTION.md",
+    "LICENSE",
+):
+    if f"]({link})" not in readme:
+        raise SystemExit(f"README provenance link missing: {link}")
+
+skill = (ROOT / "skills/physiverse/SKILL.md").read_text(encoding="utf-8")
+for phrase in ("Scene Domain Coverage Matrix", "one dedicated sub-agent per applicable domain",
+               "ground and sky", "references/subagent-orchestration.md"):
+    if phrase not in skill:
+        raise SystemExit(f"Core orchestration rule missing from skill: {phrase}")
+
+agents_dir = ROOT / ".claude/agents"
+profiles = sorted(agents_dir.glob("physiverse-*.md"))
+if len(profiles) < 12:
+    raise SystemExit(f"Expected at least 12 specialist profiles, found {len(profiles)}")
+for name in ("physiverse-ground.md", "physiverse-sky.md", "physiverse-gauntlet-critic.md"):
+    if not (agents_dir / name).is_file():
+        raise SystemExit(f"Missing key specialist profile: {name}")
+
+print(f"PASS: package layout, provenance links, and {len(profiles)} agent profiles")

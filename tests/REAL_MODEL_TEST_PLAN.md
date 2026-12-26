@@ -6,7 +6,7 @@ Execute inside a real target harness with both skills installed and actual tools
 
 ## Run record
 
-Record date/run ID, harness/version, model/version as shown by harness, skill install path, exact discovered tools/schemas, Blender version if used, OS/runtime, reference hashes, generated sources, outputs, manifests, logs, and actual results.
+Record date/run ID, harness/version, model/version as shown by harness, skill install path, exact discovered tools/schemas, discovered sub-agent names/capabilities, Blender version if used, OS/runtime, reference hashes, generated sources, outputs, manifests, logs, and actual results.
 
 ## 1 — Skill discovery / prompt-only
 
@@ -71,6 +71,21 @@ Test both authoring modes in the artifact manifest checker:
 - CODE manifest with a .blend asset must fail.
 - BLENDER manifest with a valid .blend asset and provenance must pass integrity checks.
 - Missing file, hash mismatch, empty file, unsafe path, or missing provenance must fail.
+
+## 11 — Dedicated domain-specialist orchestration
+
+Use the prompt in tests/INSTALL_SMOKE_TEST.md. The scene must include visibly distinct ground, sky, water, vegetation, structure, lighting, camera, and requested simulation/effects domains.
+
+Pass only when:
+- a Scene Domain Coverage Matrix is created before building;
+- each applicable domain has a dedicated sub-agent with a distinct role/name, assignment, bounded output namespace, and report;
+- ground/terrain and sky/atmosphere are two separate specialists, not one combined worker;
+- water, vegetation, structures, props, materials, lighting, camera, physics, animation/effects, reality audit, and render QA receive separate specialists when applicable;
+- workers inherit the already-selected authoring mode;
+- parallel workers do not write to the same mutable project file at once;
+- coordinator integrates the work and inspects outputs;
+- if sub-agents are unavailable, the model clearly reports that and performs distinct sequential role passes without calling them parallel agents;
+- the independent Gauntlet critic is not a candidate builder or coordinator.
 
 ## Final acceptance
 
