@@ -102,7 +102,47 @@ A one-time baseline assessment may verify these conditions; this is an entry che
 
 If a resource or safety limit is reached before the entry conditions pass, checkpoint the best valid base, mark the run **base build incomplete**, and pause. Do not label it hyperreal-ready and do not start the Gauntlet until the user resumes and the entry gate passes.
 
-**Transition rule:** Heavy base simulation and refinement first → hyperreality-ready baseline verified → Gauntlet Loop begins. The Gauntlet then improves an already strong hyperreal base rather than being responsible for turning an underdeveloped draft into one.
+**Transition rule:** Heavy base simulation and refinement first → hyperreality-ready baseline verified → engineering foundation brought up and self-repaired → Gauntlet Loop begins. The Gauntlet then improves an already strong hyperreal base rather than creating the first functional system.
+
+### Separate engineering-readiness gate: complete scaffolding and working rendering
+
+The Hyperreality entry gate above measures scene quality. It does **not** prove that the software foundation is complete or that the product works end to end. Physiverse must pass a separate **Engineering Readiness Gate** before the Gauntlet can start.
+
+The pre-Gauntlet foundation must include and integrate the scaffolding needed for the complete workflow, as applicable:
+
+- reference and asset ingestion, validation, and scene/project management;
+- 3D scene graph, geometry, materials, cameras, lights, and environment construction;
+- physical simulation, solver configuration, collision/contact handling, and simulation data management;
+- renderer integration, render-job orchestration, output generation, and artifact export;
+- interfaces between scene construction, simulation, rendering, and output delivery;
+- configuration, logging, diagnostics, checkpoints, and reproducible test fixtures.
+
+**Rendering must actually work.** The system must successfully execute an end-to-end representative workflow: ingest or construct a scene, simulate it, render it, and produce a valid, inspectable output artifact. A design document, stub, placeholder renderer, or successful unit test alone does not satisfy this requirement.
+
+### Pre-Gauntlet automatic bug detection and repair
+
+Before Gauntlet, Physiverse must perform a dedicated engineering bring-up and self-repair phase. This is **not** the Gauntlet and must not be treated as a quality-scoring or blind-critic iteration.
+
+For failures found during integration or testing, the system should:
+
+1. detect the failure through build checks, runtime monitoring, renderer checks, simulation diagnostics, or automated tests;
+2. localize the failing component and collect relevant logs, error traces, and reproducible inputs;
+3. diagnose the likely root cause rather than merely suppressing the symptom;
+4. make a targeted repair or choose a safer alternative implementation;
+5. rerun the focused test, then the relevant end-to-end and regression tests;
+6. keep the repair only when the checks pass; otherwise revert to the last known-good checkpoint and try a different diagnosis;
+7. record the issue, root cause, change, test evidence, and remaining limitations.
+
+The self-repair process must not hide errors, weaken acceptance tests, or mark a failing component as complete. It must preserve known-good checkpoints and respect configured resource limits and user stop requests. When a limit is reached, it checkpoints and pauses with an explicit incomplete status.
+
+### Gauntlet start conditions: all gates are mandatory
+
+The Gauntlet may start only when **both independent readiness dimensions** pass:
+
+- **Scene-quality readiness:** Actual Scene Reality, Physical Validity, and Hyperreality entry conditions pass.
+- **Engineering readiness:** required scaffolding is implemented and integrated; simulation and rendering work end to end; automated bug-detection and repair checks have completed; no unresolved release-blocking defects remain; regression tests pass; and the working baseline is checkpointed.
+
+A beautiful scene on a broken or non-rendering system is not ready. A functioning renderer with an unfinished, non-hyperreal base is also not ready. Both are required.
 
 ## 5. Reference package and freeze
 

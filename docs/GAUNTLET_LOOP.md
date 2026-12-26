@@ -41,7 +41,36 @@ A one-time baseline gate check is allowed, but it is not a Gauntlet iteration. I
 
 If resource or safety limits prevent completion, checkpoint the best valid base and pause with status **base build incomplete**. The loop remains blocked until the entry gate is actually passed. User stop requests always take precedence.
 
-Once the gate passes, freeze the hyperreal-ready base as the Gauntlet starting baseline. The subsequent Builder–Critic rounds focus on further measurable improvements and must not discard the baseline for a weaker candidate.
+## Engineering bring-up before Gauntlet
+
+The heavy base-build and the engineering foundation are complementary prerequisites. A hyperreal-looking base is not sufficient if the software cannot reliably simulate and render it. Likewise, working software is not sufficient if the base scene has not reached the required quality bar.
+
+Before the first Gauntlet round, Physiverse must complete the full working scaffolding and integration needed to run its intended workflow. At minimum, the representative path must work end to end:
+
+**reference/assets → 3D scene construction → physical simulation → rendering → valid output artifact**
+
+This includes working interfaces, orchestration, configuration, logging, diagnostics, checkpoints, and automated test fixtures. The rendering path must produce a real, inspectable result; a stub, mock, placeholder, or documentation-only component does not count as working.
+
+### Automatic bug-finding and self-repair (separate from Gauntlet)
+
+During bring-up, Physiverse must actively test its own components and the integrated workflow. When a bug is found, it should detect and reproduce it, localize the fault, diagnose the cause, implement a targeted fix, and rerun focused tests plus end-to-end/regression tests. It should retain a fix only when evidence shows the problem is resolved without breaking previously working behaviour. Failed repairs should be rolled back to a known-good checkpoint before another attempt.
+
+This process is engineering validation and defect repair—not the Gauntlet's independent creative-quality comparison. Do not route ordinary implementation bugs into the Gauntlet as if they were artistic quality gaps. Conversely, do not use self-repair as a reason to lower the Hyperreality Quality Bar.
+
+### Final pre-Gauntlet readiness checklist
+
+All conditions below are mandatory:
+
+1. The base scene passes Actual Scene Reality, Physical Validity, and Hyperreality quality thresholds.
+2. All required scaffolding is implemented and integrated, not left as stubs or placeholders.
+3. The full scene-to-simulation-to-render-to-output path executes successfully.
+4. Automatic bug detection and repair checks have run; there are no unresolved release-blocking defects.
+5. Focused tests, end-to-end tests, and regression tests pass.
+6. The base scene, working system configuration, test evidence, and run manifest are checkpointed.
+
+If any item fails, remain in base-build or engineering bring-up, fix the issue, and retest. The Gauntlet remains blocked. If a resource limit or user stop prevents completion, checkpoint and mark the run incomplete rather than pretending the system is ready.
+
+Once every condition passes, freeze both the hyperreal-ready scene and the working software foundation as the Gauntlet starting baseline. The subsequent Builder–Critic rounds focus on independent quality improvements and must not discard the baseline for a weaker candidate.
 
 ## 3. Run lifecycle
 
