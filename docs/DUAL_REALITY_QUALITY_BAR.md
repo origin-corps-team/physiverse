@@ -1,0 +1,144 @@
+# Dual Reality Quality Bar
+
+**Status:** design specification  
+**Scope:** Physiverse scene construction, physical simulation, rendering, and independent evaluation
+
+## 1. Purpose
+
+Physiverse uses a **Dual Reality Quality Bar**. A candidate must be faithful to the supplied scene and its evidence, while also reaching the richer level of detail and visual coherence produced by the model's internal hyperreality imagination.
+
+These are two different roles, not two competing truths:
+
+1. **Actual Scene Reality is the reference truth.** It is grounded in supplied images, scans, measurements, scene files, camera data, known material properties, and other declared evidence.
+2. **Hyperreality Imagination is a creative target.** It proposes richer geometry, detail, material response, lighting, motion, and presentation. It may elaborate, but it may not silently rewrite facts or violate physical constraints.
+
+When the two conflict, observed evidence and validated physics take priority. A visually spectacular result does not pass by contradicting the reference scene.
+
+## 2. The two bars
+
+### A. Actual Scene Reality Bar
+
+Evaluate how accurately the constructed 3D scene represents the reference:
+
+- **Geometry and proportions:** silhouette, scale, shape, topology, spatial relationships, and relevant small features.
+- **Placement and composition:** object positions, orientation, depth ordering, occlusion, camera framing, and scene layout.
+- **Materials and surfaces:** supported material identity and properties, texture structure, roughness, reflectance, transparency, and surface condition.
+- **Lighting and environment:** light direction, intensity, color, shadows, reflections, atmosphere, and environmental context where evidence exists.
+- **Interactions and state:** contact, deformation, motion, and object relationships visible or specified in the reference.
+- **Evidence traceability:** important scene claims must be tagged as observed, inferred, or creatively proposed.
+
+A reference package should declare which properties are known, estimated, or unknown. The system must not present an uncertain inference as measured fact.
+
+### B. Hyperreality Imagination Bar
+
+Evaluate the model's ability to construct a more detailed and compelling version of the scene without breaking the first bar:
+
+- Add meaningful fine-scale geometry and surface detail where the scene supports it.
+- Produce coherent materials, lighting, depth, and visual continuity.
+- Enrich motion and interaction with plausible secondary effects.
+- Preserve object identity, spatial consistency, and temporal continuity.
+- Keep imaginative additions distinguishable from reference-backed facts.
+
+Hyperreality is not permission to invent contradictory objects, measurements, physical events, or scene history. When source evidence is incomplete, the system should label its assumptions and avoid false certainty.
+
+## 3. Physical-validity gate
+
+Physical correctness is an independent acceptance gate. It cannot be compensated for by a high visual score.
+
+The simulation must use appropriate models and parameters for the represented phenomenon, including as applicable:
+
+- material and constitutive behaviour;
+- mass, density, thickness, and relevant material parameters;
+- constraints, supports, boundary conditions, and external forces;
+- contact, collision, and self-collision;
+- time integration and solver tolerances;
+- unit consistency and initial conditions;
+- numerical stability and resolution/convergence checks.
+
+The chosen model should match the intended level of fidelity. A simulation can look plausible while being numerically unstable or physically wrong, so visual inspection alone is insufficient.
+
+## 4. Adaptive fine-grained simulation resolution
+
+Physiverse should use sufficiently fine-grained simulation points, particles, mesh vertices, or other solver elements to capture the smallest **relevant** physical features in the scene. A cloth example such as a scarf may need dense local representation to reproduce folds, wrinkles, bending, stretching, and contact.
+
+Resolution must be selected by the phenomenon and validated by the solver—not by a universal fixed point count.
+
+### Resolution policy
+
+1. Identify the smallest feature that materially affects the required physical or visual result.
+2. Allocate greater resolution around folds, high curvature, stress concentrations, contact regions, thin structures, and important close-up regions.
+3. Use coarser representation where fine detail does not materially affect the result.
+4. Refine when error estimates, visual comparison, or physical probes show that the current representation is insufficient.
+5. Re-check timestep, solver stability, collision behaviour, and computational cost after refinement.
+6. Compare results across resolutions or solver settings to establish whether important outputs have converged within the declared tolerance.
+
+For cloth, resolution alone is not enough. The model also needs suitable stretch, shear, and bending behaviour, damping, mass distribution, thickness, constraints, and collision handling. Fine points connected by a poor material model will not produce realistic cloth.
+
+**Rule:** increase resolution to capture relevant detail, but never sacrifice physical correctness, solver stability, or reproducibility merely to increase point count.
+
+## 5. Reference package and freeze
+
+Before a Gauntlet run, freeze a versioned reference package. It should contain, when available:
+
+- source images, scans, meshes, scene files, and measurements;
+- camera parameters, coordinate system, and units;
+- lighting and environment metadata;
+- material observations and physical parameters;
+- initial conditions, constraints, and interaction requirements;
+- known tolerances, uncertainty notes, and explicit unknowns;
+- evaluation views, physical probes, and acceptance tests.
+
+Record stable identifiers and cryptographic hashes for the files used by the run. Record the version of the evaluation configuration as well. If the reference changes, create a new reference version and make the change visible; do not silently move the bar during an iteration.
+
+## 6. Evaluation model
+
+Evaluate three dimensions separately:
+
+| Dimension | What the critic checks | Acceptance role |
+|---|---|---|
+| Actual-scene fidelity | Agreement with reference geometry, layout, materials, lighting, and observed interactions | Mandatory gate |
+| Physical validity | Model appropriateness, constraints, collisions, stability, and convergence | Mandatory gate |
+| Hyperreality quality | Coherent added detail, material richness, visual continuity, and plausible secondary effects | Quality target |
+
+A run is accepted only when both mandatory gates pass and the hyperreality target meets the configured bar. A weighted aggregate may help rank candidates, but it must never hide a failed mandatory gate.
+
+Thresholds, tolerances, and severity levels must be specified per project or run profile. They should not be invented after seeing a candidate.
+
+## 7. Required critic evidence
+
+A critic should return more than a single score. It should provide:
+
+- pass/fail status for each mandatory gate;
+- criterion-level scores and confidence;
+- links or identifiers for the reference and candidate artifacts;
+- measured deviations or reproducible observations where possible;
+- a ranked list of issues, with severity and affected scene elements;
+- what improved, what regressed, and what remains uncertain;
+- the next most useful corrective action.
+
+Where evidence is insufficient, the critic must report uncertainty instead of asserting a pass.
+
+## 8. End-to-end scene pipeline
+
+1. Ingest and classify reference evidence.
+2. Separate observed facts, inferred properties, and imaginative proposals.
+3. Build the 3D scene and record assumptions.
+4. Choose physical models and adaptive simulation resolution.
+5. Simulate and run physical probes.
+6. Render with documented camera, lighting, and material settings.
+7. Evaluate against the Actual Scene Reality Bar, Physical-Validity Gate, and Hyperreality Imagination Bar.
+8. Diagnose failures, revise the scene or model, and re-simulate.
+9. Preserve the accepted artifact and its complete run record.
+
+## 9. Non-goals and safeguards
+
+- Point count is not a standalone measure of realism.
+- Photorealistic rendering is not proof of physical validity.
+- An imaginative detail is not reference evidence.
+- An overall score cannot cancel a failed mandatory gate.
+- Refinement must respect resource budgets and solver limits.
+- Every run must support checkpoints and an explicit user stop.
+
+## 10. Implementation boundary
+
+This document defines intended behaviour and acceptance criteria. It does not, by itself, implement a renderer, physics solver, adaptive mesher, critic model, or automated verification service. Those components must be built and tested separately before Physiverse can claim runtime support.
