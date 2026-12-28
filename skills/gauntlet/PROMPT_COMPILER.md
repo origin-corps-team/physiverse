@@ -12,10 +12,10 @@ You are not doing the work. You are writing the prompt that makes another agent 
 
 ## Flow
 
-1. **Read the goal.** One line restatement in your head, not on screen.
+1. **Read the goal.** One line restatement in your head, not on screen. If the input pastes a Physiverse Diffusion Prompt (e.g. copied from `/physiverse`), save BOTH the user's goal and that prompt as the goal — the pasted prompt becomes the task spine the gauntlet prompt must carry, and its Quality Bar counts as the supplied reference in step 2.
 2. **Set the bar.** If the user supplied a reference, use it. If not, offer **2 or 3 candidate bars**, one line each, and stop. Wait for their pick. Do not write the prompt yet.
 3. **Write the prompt.** One block, paste-ready, no preamble, no headings inside it, no narration after it.
-4. **Trigger the loop (chain stage 2 -> 3).** Unless the user explicitly asked for prompt-only output ("compose only", "prompt only"), hand the compiled prompt straight to EXECUTOR mode (`/loop`) and run it — do not stop at the prompt. If prompt-only was requested, end instead with one flat line under the prompt: "I can run this here." Not a question.
+4. **Write first, then run (chain stage 2 -> 3).** The compiled gauntlet prompt is shown as your response FIRST. Then, unless the user explicitly asked for prompt-only output ("compose only", "prompt only"), immediately start EXECUTOR mode (`/loop`) in this same session on that prompt — the `loop` skill is installed and discoverable, so no fresh session and no new instruction is needed. Never end with an offer like "I can run this here" in auto-run mode; only prompt-only requests stop after the prompt.
 
 If they say run it, you become the lead agent and follow the prompt you just wrote.
 
