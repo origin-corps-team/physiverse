@@ -33,7 +33,7 @@ Once chosen, keep the mode fixed for the entire task and all sub-models. Re-ask 
 
 The user-facing pipeline is a three-stage chain; this skill is stage 1 when invoked through `/physiverse`:
 
-1. **`/physiverse` (this skill, Prepare-prompt mode)** — compiles exactly one PHYSIVERSE DIFFUSION PROMPT and then automatically triggers stage 2 on the same goal/spec. It does not build the scene itself in this mode.
+1. **`/physiverse` (this skill, Prepare-prompt mode)** — compiles exactly one PHYSIVERSE DIFFUSION PROMPT and then automatically triggers stage 2 on the same goal/spec. It does not build the scene itself in this mode. The hand-off also works manually: when the user copies the prompt into `/gauntlet`, the gauntlet compiler saves goal + pasted prompt as its goal and uses the paste's Quality Bar as the supplied reference.
 2. **`/gauntlet` (gauntlet skill, compiler mode)** — turns the goal into one paste-ready gauntlet prompt against a named quality bar, then automatically triggers stage 3.
 3. **`/loop` (gauntlet skill, executor mode)** — final stage: fills/runs the aim prompt in self-paced rounds (fan-out builders, separate harsh critic, blind A/B against the bar) until the critic picks ours or the human stops it.
 
@@ -49,7 +49,7 @@ When true sub-agent orchestration is available:
 - Dispatch **one dedicated sub-agent per applicable domain**. Do not collapse ground and sky, or unrelated scene systems, into a single generalist assignment merely to reduce agent count.
 - Use the matching specialist definition in .claude/agents when running Claude Code. In other harnesses, translate the same scope into that harness's real sub-agent/task schema; discover the schema first.
 - Give each specialist one bounded owner-scope, the selected authoring mode, the same approved references and global constraints, clear interfaces, and a concrete artifact/evidence deliverable.
-- Specialists may work in parallel only on isolated files, assets, collections, or worktrees. Do not allow simultaneous edits to one shared .blend, source file, scene graph, or mutable project state. Integrate shared-state changes serially through the coordinator.
+- Specialists may work in parallel only in isolated worktrees named `_wt/<slug>` (branch `wt/<slug>`; see `docs/WORKTREE_SYSTEM.md`) or on isolated files/assets/collections. Do not allow simultaneous edits to one shared .blend, source file, scene graph, or mutable project state. Integrate shared-state changes serially through the coordinator.
 - The coordinator maintains the coverage matrix, resolves interface conflicts, integrates outputs, and checks that every applicable domain has a report. Specialists do not independently waive mandatory gates.
 - A specialist must return the structured report required by references/subagent-orchestration.md. "Done" without an inspected artifact/evidence is not a valid result.
 
