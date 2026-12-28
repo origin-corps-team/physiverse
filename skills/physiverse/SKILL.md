@@ -34,7 +34,7 @@ Once chosen, keep the mode fixed for the entire task and all sub-models. Re-ask 
 The user-facing pipeline is a three-stage chain; this skill is stage 1 when invoked through `/physiverse`:
 
 1. **`/physiverse` (this skill, Prepare-prompt mode)** — compiles exactly one PHYSIVERSE DIFFUSION PROMPT and then automatically triggers stage 2 on the same goal/spec. It does not build the scene itself in this mode. The hand-off also works manually: when the user copies the prompt into `/gauntlet`, the gauntlet compiler saves goal + pasted prompt as its goal and uses the paste's Quality Bar as the supplied reference.
-2. **`/gauntlet` (gauntlet skill, compiler mode)** — turns the goal into one paste-ready gauntlet prompt against a named quality bar, then automatically triggers stage 3.
+2. **`/gauntlet` (gauntlet skill, compiler mode)** — turns the goal into one paste-ready gauntlet prompt against a named quality bar, then waits — when the user sends "Go.", stage 3 starts automatically.
 3. **`/loop` (gauntlet skill, executor mode)** — final stage: fills/runs the aim prompt in self-paced rounds (fan-out builders, separate harsh critic, blind A/B against the bar) until the critic picks ours or the human stops it.
 
 Invoking this skill directly (not through `/physiverse`) still runs the full Physiverse workflow below, with Phase 5 executed by the gauntlet executor after both readiness gates pass. If the user explicitly asks for prompt-only output, stop after the compiled prompt and skip the rest of the chain.

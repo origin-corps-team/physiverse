@@ -14,7 +14,7 @@ When both prompts are present — a **gauntlet prompt** (stage 2 output) and a *
 - The Physiverse Diffusion Prompt supplies the spine: selected authoring mode (never silently switch), deliverables, harness discovery, base build, scene → simulation → rendering path, both readiness gates, proof requirements.
 - The gauntlet prompt supplies the loop mechanics: the named quality bar, smallest-piece breakdown, builder + separate harsh critic per piece, blind comparison, largest-gap feedback.
 
-Run the merged prompt once. Never run two separate loops. If only one prompt (or a raw goal) is present, run it as the aim prompt directly. A gauntlet prompt written moments earlier in this same session (stage 2 output shown as the response) starts here immediately — this skill's presence is what makes `/loop` auto-start; do not wait for a separate run instruction and never respond with an offer to run it.
+Run the merged prompt once. Never run two separate loops. If only one prompt (or a raw goal) is present, run it as the aim prompt directly. A gauntlet prompt written earlier in this same session (stage 2 output shown as the response) starts here when the user sends "Go." — this skill's presence is what makes `/loop` auto-start on that signal; before "Go." (and without a direct `/loop` invocation) do not start, and never respond with an offer to run it.
 
 ## The gauntlet skill files (sibling folder)
 
