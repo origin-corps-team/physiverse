@@ -23,6 +23,7 @@ required = [
     "tests/test_installers.sh",
     "tests/test_installers.ps1",
     "tests/INSTALL_SMOKE_TEST.md",
+    "docs/WORKTREE_SYSTEM.md",
     ".github/PULL_REQUEST_TEMPLATE.md",
 ]
 missing = [item for item in required if not (ROOT / item).is_file()]
@@ -46,6 +47,10 @@ for phrase in ("Scene Domain Coverage Matrix", "one dedicated sub-agent per appl
                "ground and sky", "references/subagent-orchestration.md"):
     if phrase not in skill:
         raise SystemExit(f"Core orchestration rule missing from skill: {phrase}")
+
+orchestration = (ROOT / "skills/physiverse/references/subagent-orchestration.md").read_text(encoding="utf-8")
+if "_wt/wt/<slug>" not in orchestration:
+    raise SystemExit("Worktree system missing from orchestration reference: _wt/wt/<slug>")
 
 agents_dir = ROOT / ".claude/agents"
 profiles = sorted(agents_dir.glob("physiverse-*.md"))

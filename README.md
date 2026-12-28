@@ -130,6 +130,8 @@ skills/
     PROMPT_COMPILER.md / EXECUTOR.md + executor docs
   loop/
     SKILL.md
+_wt/
+  wt/<agent-slug>/    (gitignored agent worktrees — docs/WORKTREE_SYSTEM.md)
 docs/
   DUAL_REALITY_QUALITY_BAR.md
   GAUNTLET_LOOP.md

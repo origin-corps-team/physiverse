@@ -23,6 +23,7 @@ Chain: `/physiverse -> /gauntlet -> /loop`
 - [ ] `./tests/test_installers.ps1` passes
 - [ ] Installer dry-run reviewed (no unexpected paths)
 - [ ] Evidence attached for visual/render changes (actual artifacts inspected, not claimed)
+- [ ] Agent worktrees cleaned up and removed (`git worktree list` shows no stale `_wt/wt/*`)
 
 ## Provenance and licenses
 

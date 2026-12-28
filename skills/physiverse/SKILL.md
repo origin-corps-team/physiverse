@@ -49,7 +49,7 @@ When true sub-agent orchestration is available:
 - Dispatch **one dedicated sub-agent per applicable domain**. Do not collapse ground and sky, or unrelated scene systems, into a single generalist assignment merely to reduce agent count.
 - Use the matching specialist definition in .claude/agents when running Claude Code. In other harnesses, translate the same scope into that harness's real sub-agent/task schema; discover the schema first.
 - Give each specialist one bounded owner-scope, the selected authoring mode, the same approved references and global constraints, clear interfaces, and a concrete artifact/evidence deliverable.
-- Specialists may work in parallel only on isolated files, assets, collections, or worktrees. Do not allow simultaneous edits to one shared .blend, source file, scene graph, or mutable project state. Integrate shared-state changes serially through the coordinator.
+- Specialists may work in parallel only in isolated worktrees named `_wt/wt/<slug>` (branch `wt/<slug>`; see `docs/WORKTREE_SYSTEM.md`) or on isolated files/assets/collections. Do not allow simultaneous edits to one shared .blend, source file, scene graph, or mutable project state. Integrate shared-state changes serially through the coordinator.
 - The coordinator maintains the coverage matrix, resolves interface conflicts, integrates outputs, and checks that every applicable domain has a report. Specialists do not independently waive mandatory gates.
 - A specialist must return the structured report required by references/subagent-orchestration.md. "Done" without an inspected artifact/evidence is not a valid result.
 

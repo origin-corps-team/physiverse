@@ -68,6 +68,15 @@ Never report an artifact as created if only a plan or code draft exists. A worke
 - Maintain an asset registry and coverage matrix. Do not let a successful domain report mask a failed neighbor.
 - If an applicable specialist is unavailable, mark its domain BLOCKED and identify the missing capability. Do not fabricate a worker or claim full coverage.
 
+## Worktree system (`_wt/wt/<slug>`)
+
+Parallel specialists work in isolated git worktrees under the repository's worktree system (full design: `docs/WORKTREE_SYSTEM.md`):
+
+- Every parallel worker gets exactly one worktree at `_wt/wt/<slug>`, on branch `wt/<slug>`, created by the coordinator from the recorded base SHA.
+- Slug by assignment: Physiverse domain specialists use `<domain>` (e.g. `terrain`, `water`); prefix the scene short-name on collision. Gauntlet builders use `builder-r<n>-<piece>`; critics use `critic-r<n>-<piece>` read-only snapshots.
+- The worker writes only inside its own worktree and bounded namespace. Shared files/state (one `.blend`, scene graph, single source file) keep exactly one writer; the coordinator serializes and integrates, then removes the worktree and branch.
+- `_wt/` is gitignored tooling space — worktree contents are integrated via branches, never committed directly from `_wt/`.
+
 ## No-sub-agent fallback
 
 When the harness cannot spawn independent sub-agents:
