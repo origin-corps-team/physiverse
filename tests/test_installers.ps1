@@ -12,9 +12,11 @@ try {
     & (Join-Path $repoRoot "install.ps1") -Target Both -Destination $both
     $required = @(
         ".agents/skills/physiverse/SKILL.md",
-        ".agents/skills/physiverse-prompt/SKILL.md",
+        ".agents/skills/gauntlet/SKILL.md",
+        ".agents/skills/loop/SKILL.md",
         ".claude/skills/physiverse/SKILL.md",
-        ".claude/skills/physiverse-prompt/SKILL.md",
+        ".claude/skills/gauntlet/SKILL.md",
+        ".claude/skills/loop/SKILL.md",
         ".claude/agents/physiverse-ground.md",
         ".claude/agents/physiverse-sky.md",
         "AGENTS.md",
@@ -39,6 +41,9 @@ try {
     if (-not (Test-Path (Join-Path $codex ".agents/skills/physiverse/SKILL.md"))) {
         throw "Codex target did not receive the skill."
     }
+    if (-not (Test-Path (Join-Path $codex ".agents/skills/loop/SKILL.md"))) {
+        throw "Codex target did not receive the loop skill."
+    }
     if (Test-Path (Join-Path $codex ".claude/skills")) {
         throw "Codex-only target unexpectedly installed Claude skills."
     }
@@ -47,6 +52,9 @@ try {
     & (Join-Path $repoRoot "install.ps1") -Target Claude -Destination $claude
     if (-not (Test-Path (Join-Path $claude ".claude/agents/physiverse-sky.md"))) {
         throw "Claude target did not receive specialist agents."
+    }
+    if (-not (Test-Path (Join-Path $claude ".claude/skills/gauntlet/SKILL.md"))) {
+        throw "Claude target did not receive the gauntlet skill."
     }
     if (Test-Path (Join-Path $claude ".agents/skills")) {
         throw "Claude-only target unexpectedly installed Codex skills."

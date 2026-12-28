@@ -18,9 +18,11 @@ New-Item -ItemType Directory -Force $env:TEMP/physiverse-model-test | Out-Null
 
 Confirm the target contains:
 - `.agents/skills/physiverse/SKILL.md`
-- `.agents/skills/physiverse-prompt/SKILL.md`
+- `.agents/skills/gauntlet/SKILL.md`
+- `.agents/skills/loop/SKILL.md`
 - `.claude/skills/physiverse/SKILL.md`
-- `.claude/skills/physiverse-prompt/SKILL.md`
+- `.claude/skills/gauntlet/SKILL.md`
+- `.claude/skills/loop/SKILL.md`
 - `.claude/agents/physiverse-ground.md` and `physiverse-sky.md`
 - `AGENTS.md` and `CLAUDE.md`
 

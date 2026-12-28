@@ -5,7 +5,8 @@ This directory provides repository-local Claude Code wiring.
 ## Skills
 
 - `.claude/skills/physiverse/SKILL.md` is a launcher for the canonical package at `skills/physiverse/`.
-- `.claude/skills/physiverse-prompt/SKILL.md` is a launcher for `skills/physiverse-prompt/`.
+- `.claude/skills/gauntlet/SKILL.md` is a launcher for the canonical package at `skills/gauntlet/`.
+- `.claude/skills/loop/SKILL.md` is a launcher for the canonical package at `skills/loop/`.
 
 When installed into another project, `install.sh` / `install.ps1` copy the **complete** canonical skill directories (including references and scripts) into that project's `.claude/skills/`. The installed skill does not depend on this repository being present.
 

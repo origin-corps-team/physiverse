@@ -9,15 +9,21 @@ required = [
     "CLAUDE.md",
     ".claude/README.md",
     ".claude/skills/physiverse/SKILL.md",
-    ".claude/skills/physiverse-prompt/SKILL.md",
+    ".claude/skills/gauntlet/SKILL.md",
+    ".claude/skills/loop/SKILL.md",
     "skills/physiverse/SKILL.md",
-    "skills/physiverse-prompt/SKILL.md",
+    "skills/physiverse/references/physiverse-prompt-skill.md",
+    "skills/gauntlet/SKILL.md",
+    "skills/gauntlet/PROMPT_COMPILER.md",
+    "skills/gauntlet/EXECUTOR.md",
+    "skills/loop/SKILL.md",
     "skills/physiverse/references/subagent-orchestration.md",
     "install.sh",
     "install.ps1",
     "tests/test_installers.sh",
     "tests/test_installers.ps1",
     "tests/INSTALL_SMOKE_TEST.md",
+    ".github/PULL_REQUEST_TEMPLATE.md",
 ]
 missing = [item for item in required if not (ROOT / item).is_file()]
 if missing:
