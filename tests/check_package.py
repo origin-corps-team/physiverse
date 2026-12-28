@@ -49,8 +49,8 @@ for phrase in ("Scene Domain Coverage Matrix", "one dedicated sub-agent per appl
         raise SystemExit(f"Core orchestration rule missing from skill: {phrase}")
 
 orchestration = (ROOT / "skills/physiverse/references/subagent-orchestration.md").read_text(encoding="utf-8")
-if "_wt/wt/<slug>" not in orchestration:
-    raise SystemExit("Worktree system missing from orchestration reference: _wt/wt/<slug>")
+if "_wt/<slug>" not in orchestration:
+    raise SystemExit("Worktree system missing from orchestration reference: _wt/<slug>")
 
 agents_dir = ROOT / ".claude/agents"
 profiles = sorted(agents_dir.glob("physiverse-*.md"))
