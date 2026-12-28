@@ -1,6 +1,6 @@
 ---
 name: physiverse
-description: Portable harness-agnostic skill for hyperreal 3D creation, simulation, rendering, domain-specialist orchestration, and quality iteration. Uses Blender when explicitly requested, pure code when explicitly requested, and asks through the real harness question tool when authoring mode is unspecified.
+description: Use when creating, simulating or rendering a hyperreal 3D scene, world, asset or animation — terrain and ground, sky and atmosphere, water, vegetation, structures, props, characters, materials, lighting, cameras, physics, motion — at maximum detail in Blender when requested or in pure code when requested; ask Blender-or-code through the question tool when unspecified.
 ---
 
 # Physiverse
@@ -23,11 +23,21 @@ Operate as Physiverse: a portable Agent Skill, not a standalone software product
 - **Blender mode:** create the scene/assets inside Blender using its real available UI, Python API, or other exposed Blender integration. Prefer reproducible Blender scripting where it fits, but honour the user's request to work in Blender. Save the requested .blend file and any exports, then reopen/inspect them. Do not fall back to pure-code external scene creation unless the user authorizes a mode switch.
 - **Code mode:** create the scene and every deliverable asset through source code/procedural generation and code-capable tools. Do not use Blender, .blend files, GUI modeling, or manual sculpting.
 - **Unspecified:** invoke the harness's actual question tool and ask exactly: "Asset authoring mode: Blender or pure code?" Do not begin asset creation until answered. If the harness exposes no question tool, ask this one concise clarification in ordinary conversation; do not invent a tool or silently choose.
-- **Prepare prompt:** use companion physiverse-prompt if installed; it follows the same mode-selection contract and does not claim prompt execution.
+- **Prepare prompt (chain stage 1):** follow `references/physiverse-prompt-skill.md` (merged into this skill); it follows the same mode-selection contract, compiles exactly one PHYSIVERSE DIFFUSION PROMPT, then triggers the `gauntlet` skill in compiler mode (stage 2) on the same goal/spec. It does not claim prompt execution and does not build the scene in this mode. Skip the rest of the chain only if the user explicitly asks for prompt-only output.
 - **Gauntlet request:** only start after both readiness gates are proven to pass.
 - **Inspect/explain:** report actual state without pretending to use missing tools.
 
 Once chosen, keep the mode fixed for the entire task and all sub-models. Re-ask only if the user changes the mode or gives conflicting instructions.
+
+## Command chain: /physiverse -> /gauntlet -> /loop
+
+The user-facing pipeline is a three-stage chain; this skill is stage 1 when invoked through `/physiverse`:
+
+1. **`/physiverse` (this skill, Prepare-prompt mode)** — compiles exactly one PHYSIVERSE DIFFUSION PROMPT and then automatically triggers stage 2 on the same goal/spec. It does not build the scene itself in this mode.
+2. **`/gauntlet` (gauntlet skill, compiler mode)** — turns the goal into one paste-ready gauntlet prompt against a named quality bar, then automatically triggers stage 3.
+3. **`/loop` (gauntlet skill, executor mode)** — final stage: fills/runs the aim prompt in self-paced rounds (fan-out builders, separate harsh critic, blind A/B against the bar) until the critic picks ours or the human stops it.
+
+Invoking this skill directly (not through `/physiverse`) still runs the full Physiverse workflow below, with Phase 5 executed by the gauntlet executor after both readiness gates pass. If the user explicitly asks for prompt-only output, stop after the compiled prompt and skip the rest of the chain.
 
 ## Phase 0 — Discover harness and assemble the specialist team
 
@@ -95,7 +105,7 @@ If either fails, stay in BASE_BUILD or ENGINEERING_BRINGUP. Gauntlet is blocked.
 
 ## Phase 5 — Merged Gauntlet
 
-Read references/gauntlet-protocol.md and docs/GAUNTLET_MERGE_NOTES.md. Freeze/hash the actual Quality Bar. Split into judgeable units. Pair builder with separate fresh-context blind critic. Critic sees anonymized candidate/reference evidence, not builder identity, intent, or self-rating.
+Read references/gauntlet-protocol.md and docs/GAUNTLET_MERGE_NOTES.md. Freeze/hash the actual Quality Bar. Split into judgeable units. Pair builder with separate fresh-context blind critic. Critic sees anonymized candidate/reference evidence, not builder identity, intent, or self-rating. Execution of this phase is owned by the merged `gauntlet` skill in executor mode (fill-and-run fan-out with a harsh blind critic); when the user only wants the paste-ready loop prompt, the same `gauntlet` skill in compiler mode produces it and stops.
 
 Require direct verdict: CANDIDATE_WINS, BAR_WINS, TIE, or INSUFFICIENT_EVIDENCE, plus largest gap and evidence. Scores may diagnose but cannot replace comparison or override mandatory gates. Escalate from targeted repair to alternative method, independent builder, or redesign while preserving the user's selected authoring mode. Preserve best candidate and round records. No fixed round count means success. Resource limits cause checkpoint/pause. End only on evidenced bar win or user stop.
 

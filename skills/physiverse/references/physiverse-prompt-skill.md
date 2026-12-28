@@ -1,7 +1,6 @@
----
-name: physiverse-prompt
-description: Creates one paste-ready Physiverse Diffusion Prompt for 3D scenes, assets, simulation, animation, and rendering. Resolves Blender versus pure-code authoring from the user's explicit choice and uses the harness question tool when unspecified.
----
+# Physiverse Prompt (merged)
+
+Formerly \skills/physiverse-prompt/SKILL.md\, merged into the physiverse skill as its Prepare-prompt mode. Its companion reference \prompt-compiler.md\ lives in this same references folder.
 
 # Physiverse Prompt
 
@@ -55,3 +54,5 @@ If the harness has no question tool, ask this one-line clarification in ordinary
 ## Output
 
 One dense task-specific prompt, roughly 150–230 words unless unusual constraints require more. Plain language. No vendor-specific syntax unless the target harness is named and the command verified. "Physiverse Diffusion Prompt" names this prompt format; it does not mean a diffusion image generator is included.
+
+**Chain handoff (Physiverse merged design):** This compiler is stage 1 of `/physiverse -> /gauntlet -> /loop`. After returning the block, hand the same goal/spec to the `gauntlet` skill in COMPILER mode (stage 2) automatically and continue the chain; gauntlet compiler mode then triggers its EXECUTOR mode (`/loop`, final stage). Stop after the block only when the user explicitly asks for prompt-only output.

@@ -165,12 +165,14 @@ install_file() {
 
 if [ "$TARGET" = "both" ] || [ "$TARGET" = "codex" ]; then
   install_directory "$SOURCE_ROOT/skills/physiverse" "$DEST/.agents/skills/physiverse"
-  install_directory "$SOURCE_ROOT/skills/physiverse-prompt" "$DEST/.agents/skills/physiverse-prompt"
+  install_directory "$SOURCE_ROOT/skills/gauntlet" "$DEST/.agents/skills/gauntlet"
+  install_directory "$SOURCE_ROOT/skills/loop" "$DEST/.agents/skills/loop"
 fi
 
 if [ "$TARGET" = "both" ] || [ "$TARGET" = "claude" ]; then
   install_directory "$SOURCE_ROOT/skills/physiverse" "$DEST/.claude/skills/physiverse"
-  install_directory "$SOURCE_ROOT/skills/physiverse-prompt" "$DEST/.claude/skills/physiverse-prompt"
+  install_directory "$SOURCE_ROOT/skills/gauntlet" "$DEST/.claude/skills/gauntlet"
+  install_directory "$SOURCE_ROOT/skills/loop" "$DEST/.claude/skills/loop"
   for agent_file in "$SOURCE_ROOT"/.claude/agents/physiverse-*.md; do
     [ -f "$agent_file" ] || continue
     install_file "$agent_file" "$DEST/.claude/agents/$(basename "$agent_file")"
@@ -184,5 +186,5 @@ if [ "$DRY_RUN" -eq 1 ]; then
   echo "Dry run complete."
 else
   echo "Physiverse installation complete."
-  echo "Reload the target project/harness and invoke the physiverse or physiverse-prompt skill."
+  echo "Reload the target project/harness and invoke the physiverse, gauntlet or loop skill."
 fi

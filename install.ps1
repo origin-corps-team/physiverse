@@ -130,12 +130,14 @@ try {
 
     if ($Target -eq "Both" -or $Target -eq "Codex") {
         Install-Directory (Join-Path $sourceRoot "skills/physiverse") (Join-Path $destinationRoot ".agents/skills/physiverse")
-        Install-Directory (Join-Path $sourceRoot "skills/physiverse-prompt") (Join-Path $destinationRoot ".agents/skills/physiverse-prompt")
+        Install-Directory (Join-Path $sourceRoot "skills/gauntlet") (Join-Path $destinationRoot ".agents/skills/gauntlet")
+        Install-Directory (Join-Path $sourceRoot "skills/loop") (Join-Path $destinationRoot ".agents/skills/loop")
     }
 
     if ($Target -eq "Both" -or $Target -eq "Claude") {
         Install-Directory (Join-Path $sourceRoot "skills/physiverse") (Join-Path $destinationRoot ".claude/skills/physiverse")
-        Install-Directory (Join-Path $sourceRoot "skills/physiverse-prompt") (Join-Path $destinationRoot ".claude/skills/physiverse-prompt")
+        Install-Directory (Join-Path $sourceRoot "skills/gauntlet") (Join-Path $destinationRoot ".claude/skills/gauntlet")
+        Install-Directory (Join-Path $sourceRoot "skills/loop") (Join-Path $destinationRoot ".claude/skills/loop")
         $agentSource = Join-Path $sourceRoot ".claude/agents"
         $agentDestination = Join-Path $destinationRoot ".claude/agents"
         Get-ChildItem -LiteralPath $agentSource -Filter "physiverse-*.md" -File | ForEach-Object {
@@ -151,7 +153,7 @@ try {
     }
     else {
         Write-Host "Physiverse installation complete."
-        Write-Host "Reload the target project/harness and invoke the physiverse or physiverse-prompt skill."
+        Write-Host "Reload the target project/harness and invoke the physiverse, gauntlet or loop skill."
     }
 }
 finally {

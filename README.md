@@ -13,11 +13,15 @@ Physiverse discovers capabilities exposed by the active agent harness and orches
 ## What's included
 
 - **physiverse** — mode selection, scene-domain inventory, focused specialist orchestration, 3D creation, simulation, rendering, artifact verification, pre-Gauntlet self-repair, and gated Gauntlet execution.
-- **physiverse-prompt** — compiles one paste-ready Physiverse Diffusion Prompt for another model/harness.
+- **gauntlet** — merged Gauntlet Loop skill: compiler mode writes one paste-ready gauntlet prompt; executor mode fills and runs the aim prompt with fan-out builders and a harsh blind critic. Physiverse's own prompt compilation lives inside `physiverse` as its Prepare-prompt mode.
 - **AGENTS.md / CLAUDE.md** — shared repository and agent operating instructions.
 - **.claude/agents/** — dedicated Claude Code specialists for terrain/ground, sky/atmosphere, water, vegetation, structures, props, materials, lighting, camera, physics, animation, effects, evidence audit, render QA, and blind criticism.
 - **install.sh / install.ps1** — safe installers for macOS/Linux and Windows PowerShell.
 - **tests/** and **.github/workflows/validate.yml** — installer/package smoke checks and a real-model test plan.
+
+## Merged Gauntlet skill
+
+The Gauntlet Loop set is merged into a single `skills/gauntlet/` skill with two modes: compiler mode (`PROMPT_COMPILER.md`, official RoboNuggets prompt skill, CC BY 4.0) writes one paste-ready prompt against a named quality bar; executor mode (`EXECUTOR.md` + `AGENTS.md`, duolahypercho's fill-and-run skill, MIT) fills Matt Shumer's aim prompt and runs it in self-paced builder/critic rounds until you stop it. The user-facing command chain is `/physiverse -> /gauntlet -> /loop`: the `physiverse` skill in Prepare-prompt mode (formerly `physiverse-prompt`, now merged at `references/physiverse-prompt-skill.md`) compiles the Physiverse Diffusion Prompt and triggers `gauntlet` compiler mode, which compiles the gauntlet prompt and triggers `gauntlet` executor mode (`/loop`) as the final stage. `skills/physiverse/` Phase 5 executes through `gauntlet` executor mode after both readiness gates pass. Both installers install the three folders in `skills/`: `physiverse`, `gauntlet` and `loop` (the `/loop` chain-final-stage entry point, delegating to the gauntlet executor files). See `ATTRIBUTION.md` for upstream credits and licenses.
 
 ## Quick start
 
@@ -121,9 +125,11 @@ skills/
     SKILL.md
     references/
     scripts/
-  physiverse-prompt/
+  gauntlet/
     SKILL.md
-    references/
+    PROMPT_COMPILER.md / EXECUTOR.md + executor docs
+  loop/
+    SKILL.md
 docs/
   DUAL_REALITY_QUALITY_BAR.md
   GAUNTLET_LOOP.md
